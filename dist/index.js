@@ -1,10 +1,9 @@
-/******/ (() => { // webpackBootstrap
-/******/ 	var __webpack_modules__ = ({
+import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
+/******/ var __webpack_modules__ = ({
 
 /***/ 7351:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -139,7 +138,6 @@ function escapeProperty(s) {
 /***/ 2186:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -525,7 +523,6 @@ exports.platform = __importStar(__nccwpck_require__(5243));
 /***/ 717:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 // For internal use, subject to change.
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -603,7 +600,6 @@ function prepareKeyValueMessage(key, value) {
 /***/ 8041:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
@@ -687,7 +683,6 @@ exports.OidcClient = OidcClient;
 /***/ 2981:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -765,7 +760,6 @@ function toPlatformPath(pth) {
 /***/ 5243:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -876,7 +870,6 @@ function getDetails() {
 /***/ 1327:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
@@ -1166,7 +1159,6 @@ exports.summary = _summary;
 /***/ 5278:
 /***/ ((__unused_webpack_module, exports) => {
 
-"use strict";
 
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -1212,7 +1204,6 @@ function toCommandProperties(annotationProperties) {
 /***/ 1514:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -1335,7 +1326,6 @@ function getExecOutput(commandLine, args, options) {
 /***/ 8159:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -1964,293 +1954,9 @@ class ExecState extends events.EventEmitter {
 
 /***/ }),
 
-/***/ 4087:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.Context = void 0;
-const fs_1 = __nccwpck_require__(7147);
-const os_1 = __nccwpck_require__(2037);
-class Context {
-    /**
-     * Hydrate the context from the environment
-     */
-    constructor() {
-        var _a, _b, _c;
-        this.payload = {};
-        if (process.env.GITHUB_EVENT_PATH) {
-            if ((0, fs_1.existsSync)(process.env.GITHUB_EVENT_PATH)) {
-                this.payload = JSON.parse((0, fs_1.readFileSync)(process.env.GITHUB_EVENT_PATH, { encoding: 'utf8' }));
-            }
-            else {
-                const path = process.env.GITHUB_EVENT_PATH;
-                process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${os_1.EOL}`);
-            }
-        }
-        this.eventName = process.env.GITHUB_EVENT_NAME;
-        this.sha = process.env.GITHUB_SHA;
-        this.ref = process.env.GITHUB_REF;
-        this.workflow = process.env.GITHUB_WORKFLOW;
-        this.action = process.env.GITHUB_ACTION;
-        this.actor = process.env.GITHUB_ACTOR;
-        this.job = process.env.GITHUB_JOB;
-        this.runAttempt = parseInt(process.env.GITHUB_RUN_ATTEMPT, 10);
-        this.runNumber = parseInt(process.env.GITHUB_RUN_NUMBER, 10);
-        this.runId = parseInt(process.env.GITHUB_RUN_ID, 10);
-        this.apiUrl = (_a = process.env.GITHUB_API_URL) !== null && _a !== void 0 ? _a : `https://api.github.com`;
-        this.serverUrl = (_b = process.env.GITHUB_SERVER_URL) !== null && _b !== void 0 ? _b : `https://github.com`;
-        this.graphqlUrl =
-            (_c = process.env.GITHUB_GRAPHQL_URL) !== null && _c !== void 0 ? _c : `https://api.github.com/graphql`;
-    }
-    get issue() {
-        const payload = this.payload;
-        return Object.assign(Object.assign({}, this.repo), { number: (payload.issue || payload.pull_request || payload).number });
-    }
-    get repo() {
-        if (process.env.GITHUB_REPOSITORY) {
-            const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
-            return { owner, repo };
-        }
-        if (this.payload.repository) {
-            return {
-                owner: this.payload.repository.owner.login,
-                repo: this.payload.repository.name
-            };
-        }
-        throw new Error("context.repo requires a GITHUB_REPOSITORY environment variable like 'owner/repo'");
-    }
-}
-exports.Context = Context;
-//# sourceMappingURL=context.js.map
-
-/***/ }),
-
-/***/ 5438:
-/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
-
-"use strict";
-
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.context = void 0;
-exports.getOctokit = getOctokit;
-const Context = __importStar(__nccwpck_require__(4087));
-const utils_1 = __nccwpck_require__(3030);
-exports.context = new Context.Context();
-/**
- * Returns a hydrated octokit ready to use for GitHub Actions
- *
- * @param     token    the repo PAT or GITHUB_TOKEN
- * @param     options  other options to set
- */
-function getOctokit(token, options, ...additionalPlugins) {
-    const GitHubWithPlugins = utils_1.GitHub.plugin(...additionalPlugins);
-    return new GitHubWithPlugins((0, utils_1.getOctokitOptions)(token, options));
-}
-//# sourceMappingURL=github.js.map
-
-/***/ }),
-
-/***/ 7914:
-/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
-
-"use strict";
-
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.getAuthString = getAuthString;
-exports.getProxyAgent = getProxyAgent;
-exports.getProxyAgentDispatcher = getProxyAgentDispatcher;
-exports.getProxyFetch = getProxyFetch;
-exports.getApiBaseUrl = getApiBaseUrl;
-const httpClient = __importStar(__nccwpck_require__(6255));
-const undici_1 = __nccwpck_require__(1773);
-function getAuthString(token, options) {
-    if (!token && !options.auth) {
-        throw new Error('Parameter token or opts.auth is required');
-    }
-    else if (token && options.auth) {
-        throw new Error('Parameters token and opts.auth may not both be specified');
-    }
-    return typeof options.auth === 'string' ? options.auth : `token ${token}`;
-}
-function getProxyAgent(destinationUrl) {
-    const hc = new httpClient.HttpClient();
-    return hc.getAgent(destinationUrl);
-}
-function getProxyAgentDispatcher(destinationUrl) {
-    const hc = new httpClient.HttpClient();
-    return hc.getAgentDispatcher(destinationUrl);
-}
-function getProxyFetch(destinationUrl) {
-    const httpDispatcher = getProxyAgentDispatcher(destinationUrl);
-    const proxyFetch = (url, opts) => __awaiter(this, void 0, void 0, function* () {
-        return (0, undici_1.fetch)(url, Object.assign(Object.assign({}, opts), { dispatcher: httpDispatcher }));
-    });
-    return proxyFetch;
-}
-function getApiBaseUrl() {
-    return process.env['GITHUB_API_URL'] || 'https://api.github.com';
-}
-//# sourceMappingURL=utils.js.map
-
-/***/ }),
-
-/***/ 3030:
-/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
-
-"use strict";
-
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.GitHub = exports.defaults = exports.context = void 0;
-exports.getOctokitOptions = getOctokitOptions;
-const Context = __importStar(__nccwpck_require__(4087));
-const Utils = __importStar(__nccwpck_require__(7914));
-// octokit + plugins
-const core_1 = __nccwpck_require__(8570);
-const plugin_rest_endpoint_methods_1 = __nccwpck_require__(2625);
-const plugin_paginate_rest_1 = __nccwpck_require__(9424);
-exports.context = new Context.Context();
-const baseUrl = Utils.getApiBaseUrl();
-exports.defaults = {
-    baseUrl,
-    request: {
-        agent: Utils.getProxyAgent(baseUrl),
-        fetch: Utils.getProxyFetch(baseUrl)
-    }
-};
-exports.GitHub = core_1.Octokit.plugin(plugin_rest_endpoint_methods_1.restEndpointMethods, plugin_paginate_rest_1.paginateRest).defaults(exports.defaults);
-/**
- * Convience function to correctly format Octokit Options to pass into the constructor.
- *
- * @param     token    the repo PAT or GITHUB_TOKEN
- * @param     options  other options to set
- */
-function getOctokitOptions(token, options) {
-    const opts = Object.assign({}, options || {}); // Shallow clone - don't mutate the object provided by the caller
-    // Auth
-    const auth = Utils.getAuthString(token, opts);
-    if (auth) {
-        opts.auth = auth;
-    }
-    return opts;
-}
-//# sourceMappingURL=utils.js.map
-
-/***/ }),
-
 /***/ 5526:
 /***/ (function(__unused_webpack_module, exports) {
 
-"use strict";
 
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
@@ -2338,7 +2044,6 @@ exports.PersonalAccessTokenCredentialHandler = PersonalAccessTokenCredentialHand
 /***/ 6255:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -3082,7 +2787,6 @@ const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => ((c[k.toLowerCa
 /***/ 9835:
 /***/ ((__unused_webpack_module, exports) => {
 
-"use strict";
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.getProxyUrl = getProxyUrl;
@@ -3183,7 +2887,6 @@ class DecodedURL extends URL {
 /***/ 1962:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -3414,7 +3117,6 @@ function getCmdPath() {
 /***/ 7436:
 /***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
 
-"use strict";
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -3741,7 +3443,6 @@ module.exports = __nccwpck_require__(4219);
 /***/ 4219:
 /***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 var net = __nccwpck_require__(1808);
@@ -4013,7 +3714,6 @@ exports.debug = debug; // for test
 /***/ 1773:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const Client = __nccwpck_require__(8176)
@@ -4254,7 +3954,6 @@ module.exports = {
 /***/ 9744:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -4370,7 +4069,6 @@ module.exports = connect
 /***/ 8752:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -4629,7 +4327,6 @@ module.exports = pipeline
 /***/ 5448:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -4851,7 +4548,6 @@ module.exports.RequestHandler = RequestHandler
 /***/ 5395:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -5079,7 +4775,6 @@ module.exports = stream
 /***/ 6923:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { InvalidArgumentError, SocketError } = __nccwpck_require__(8045)
@@ -5195,7 +4890,6 @@ module.exports = upgrade
 /***/ 4059:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 module.exports.request = __nccwpck_require__(5448)
@@ -5210,7 +4904,6 @@ module.exports.connect = __nccwpck_require__(9744)
 /***/ 3858:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 // Ported from https://github.com/nodejs/undici/pull/907
 
 
@@ -5703,7 +5396,6 @@ module.exports = {
 /***/ 2067:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const net = __nccwpck_require__(7503)
@@ -5951,7 +5643,6 @@ module.exports = buildConnector
 /***/ 4462:
 /***/ ((module) => {
 
-"use strict";
 
 
 /** @type {Record<string, string | undefined>} */
@@ -6077,7 +5768,6 @@ module.exports = {
 /***/ 8438:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const diagnosticsChannel = __nccwpck_require__(5714)
 const util = __nccwpck_require__(7261)
@@ -6287,7 +5977,6 @@ module.exports = {
 /***/ 8045:
 /***/ ((module) => {
 
-"use strict";
 
 
 const kUndiciError = Symbol.for('undici.error.UND_ERR')
@@ -6701,7 +6390,6 @@ module.exports = {
 /***/ 2905:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -7178,7 +6866,6 @@ module.exports = {
 /***/ 7506:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -7338,7 +7025,6 @@ module.exports = {
 /***/ 3983:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -8065,7 +7751,6 @@ module.exports = {
 /***/ 1208:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { InvalidArgumentError } = __nccwpck_require__(8045)
@@ -8202,7 +7887,6 @@ module.exports = Agent
 /***/ 6232:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -8419,7 +8103,6 @@ module.exports = BalancedPool
 /***/ 3264:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 /* global WebAssembly */
@@ -9797,7 +9480,6 @@ module.exports = connectH1
 /***/ 296:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -10549,7 +10231,6 @@ module.exports = connectH2
 /***/ 8176:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 // @ts-check
 
 
@@ -11179,7 +10860,6 @@ module.exports = Client
 /***/ 1544:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const Dispatcher = __nccwpck_require__(7781)
@@ -11377,7 +11057,6 @@ module.exports = DispatcherBase
 /***/ 7781:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const EventEmitter = __nccwpck_require__(5673)
 
@@ -11450,7 +11129,6 @@ module.exports = Dispatcher
 /***/ 8374:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const DispatcherBase = __nccwpck_require__(1544)
@@ -11618,7 +11296,6 @@ module.exports = EnvHttpProxyAgent
 /***/ 5158:
 /***/ ((module) => {
 
-"use strict";
 /* eslint-disable */
 
 
@@ -11743,7 +11420,6 @@ module.exports = class FixedQueue {
 /***/ 494:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const DispatcherBase = __nccwpck_require__(1544)
@@ -11986,7 +11662,6 @@ module.exports = PoolStats
 /***/ 177:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -12101,7 +11776,6 @@ module.exports = Pool
 /***/ 5657:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = __nccwpck_require__(2785)
@@ -12383,7 +12057,6 @@ module.exports = ProxyAgent
 /***/ 4411:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const Dispatcher = __nccwpck_require__(7781)
@@ -12426,7 +12099,6 @@ module.exports = RetryAgent
 /***/ 1892:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 // We include a version number for the Dispatcher API. In case of breaking changes,
@@ -12466,7 +12138,6 @@ module.exports = {
 /***/ 4117:
 /***/ ((module) => {
 
-"use strict";
 
 
 module.exports = class DecoratorHandler {
@@ -12518,7 +12189,6 @@ module.exports = class DecoratorHandler {
 /***/ 649:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const util = __nccwpck_require__(3983)
@@ -12758,7 +12428,6 @@ module.exports = RedirectHandler
 /***/ 6242:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const assert = __nccwpck_require__(8061)
 
@@ -13140,7 +12809,6 @@ module.exports = RetryHandler
 /***/ 7334:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const { isIP } = __nccwpck_require__(7503)
 const { lookup } = __nccwpck_require__(604)
@@ -13523,7 +13191,6 @@ module.exports = interceptorOpts => {
 /***/ 6090:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const util = __nccwpck_require__(3983)
@@ -13654,7 +13321,6 @@ module.exports = createDumpInterceptor
 /***/ 9099:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const RedirectHandler = __nccwpck_require__(649)
@@ -13683,7 +13349,6 @@ module.exports = createRedirectInterceptor
 /***/ 7773:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const RedirectHandler = __nccwpck_require__(649)
 
@@ -13715,7 +13380,6 @@ module.exports = opts => {
 /***/ 5558:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const RetryHandler = __nccwpck_require__(6242)
 
@@ -13742,7 +13406,6 @@ module.exports = globalOpts => {
 /***/ 953:
 /***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
 
-"use strict";
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.SPECIAL_HEADERS = exports.HEADER_STATE = exports.MINOR = exports.MAJOR = exports.CONNECTION_TOKEN_CHARS = exports.HEADER_CHARS = exports.TOKEN = exports.STRICT_TOKEN = exports.HEX = exports.URL_CHAR = exports.STRICT_URL_CHAR = exports.USERINFO_CHARS = exports.MARK = exports.ALPHANUM = exports.NUM = exports.HEX_MAP = exports.NUM_MAP = exports.ALPHA = exports.FINISH = exports.H_METHOD_MAP = exports.METHOD_MAP = exports.METHODS_RTSP = exports.METHODS_ICE = exports.METHODS_HTTP = exports.METHODS = exports.LENIENT_FLAGS = exports.FLAGS = exports.TYPE = exports.ERROR = void 0;
@@ -14027,7 +13690,6 @@ exports.SPECIAL_HEADERS = {
 /***/ 1145:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Buffer } = __nccwpck_require__(2254)
@@ -14040,7 +13702,6 @@ module.exports = Buffer.from('AGFzbQEAAAABJwdgAX8Bf2ADf39/AX9gAX8AYAJ/fwBgBH9/f3
 /***/ 5627:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Buffer } = __nccwpck_require__(2254)
@@ -14053,7 +13714,6 @@ module.exports = Buffer.from('AGFzbQEAAAABJwdgAX8Bf2ADf39/AX9gAX8AYAJ/fwBgBH9/f3
 /***/ 1891:
 /***/ ((__unused_webpack_module, exports) => {
 
-"use strict";
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.enumToMap = void 0;
@@ -14075,7 +13735,6 @@ exports.enumToMap = enumToMap;
 /***/ 6771:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kClients } = __nccwpck_require__(2785)
@@ -14243,7 +13902,6 @@ module.exports = MockAgent
 /***/ 8687:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { promisify } = __nccwpck_require__(7261)
@@ -14310,7 +13968,6 @@ module.exports = MockClient
 /***/ 888:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { UndiciError } = __nccwpck_require__(8045)
@@ -14346,7 +14003,6 @@ module.exports = {
 /***/ 410:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { getResponseData, buildKey, addMockDispatch } = __nccwpck_require__(9323)
@@ -14561,7 +14217,6 @@ module.exports.MockScope = MockScope
 /***/ 6193:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { promisify } = __nccwpck_require__(7261)
@@ -14628,7 +14283,6 @@ module.exports = MockPool
 /***/ 4347:
 /***/ ((module) => {
 
-"use strict";
 
 
 module.exports = {
@@ -14659,7 +14313,6 @@ module.exports = {
 /***/ 9323:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { MockNotMatchedError } = __nccwpck_require__(888)
@@ -15034,7 +14687,6 @@ module.exports = {
 /***/ 6823:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Transform } = __nccwpck_require__(4492)
@@ -15085,7 +14737,6 @@ module.exports = class PendingInterceptorsFormatter {
 /***/ 8891:
 /***/ ((module) => {
 
-"use strict";
 
 
 const singulars = {
@@ -15122,7 +14773,6 @@ module.exports = class Pluralizer {
 /***/ 5194:
 /***/ ((module) => {
 
-"use strict";
 
 
 /**
@@ -15553,7 +15203,6 @@ module.exports = {
 /***/ 1028:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kConstruct } = __nccwpck_require__(2562)
@@ -16420,7 +16069,6 @@ module.exports = {
 /***/ 6847:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kConstruct } = __nccwpck_require__(2562)
@@ -16580,7 +16228,6 @@ module.exports = {
 /***/ 2562:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 module.exports = {
@@ -16593,7 +16240,6 @@ module.exports = {
 /***/ 8531:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -16646,7 +16292,6 @@ module.exports = {
 /***/ 7762:
 /***/ ((module) => {
 
-"use strict";
 
 
 // https://wicg.github.io/cookie-store/#cookie-maximum-attribute-value-size
@@ -16666,7 +16311,6 @@ module.exports = {
 /***/ 2193:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { parseSetCookie } = __nccwpck_require__(3903)
@@ -16858,7 +16502,6 @@ module.exports = {
 /***/ 3903:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { maxNameValuePairSize, maxAttributeValueSize } = __nccwpck_require__(7762)
@@ -17183,7 +16826,6 @@ module.exports = {
 /***/ 4806:
 /***/ ((module) => {
 
-"use strict";
 
 
 /**
@@ -17473,7 +17115,6 @@ module.exports = {
 /***/ 4185:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 const { Transform } = __nccwpck_require__(4492)
 const { isASCIINumber, isValidLastEventId } = __nccwpck_require__(8865)
@@ -17879,7 +17520,6 @@ module.exports = {
 /***/ 6127:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { pipeline } = __nccwpck_require__(4492)
@@ -18367,7 +18007,6 @@ module.exports = {
 /***/ 8865:
 /***/ ((module) => {
 
-"use strict";
 
 
 /**
@@ -18412,7 +18051,6 @@ module.exports = {
 /***/ 6682:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const util = __nccwpck_require__(3983)
@@ -18949,7 +18587,6 @@ module.exports = {
 /***/ 8160:
 /***/ ((module) => {
 
-"use strict";
 
 
 const corsSafeListedMethods = /** @type {const} */ (['GET', 'HEAD', 'POST'])
@@ -19081,7 +18718,6 @@ module.exports = {
 /***/ 7704:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const assert = __nccwpck_require__(8061)
@@ -19833,7 +19469,6 @@ module.exports = {
 /***/ 1922:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kConnected, kSize } = __nccwpck_require__(2785)
@@ -19887,7 +19522,6 @@ module.exports = function () {
 /***/ 1879:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Blob, File } = __nccwpck_require__(2254)
@@ -20021,7 +19655,6 @@ module.exports = { FileLike, isFileLike }
 /***/ 7991:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { isUSVString, bufferToLowerCasedHeaderName } = __nccwpck_require__(3983)
@@ -20503,7 +20136,6 @@ module.exports = {
 /***/ 3162:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { isBlobLike, iteratorMixin } = __nccwpck_require__(1310)
@@ -20763,7 +20395,6 @@ module.exports = { FormData, makeEntry }
 /***/ 2850:
 /***/ ((module) => {
 
-"use strict";
 
 
 // In case of breaking changes, increase the version
@@ -20811,7 +20442,6 @@ module.exports = {
 /***/ 2991:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 // https://github.com/Ethan-Arrowood/undici-fetch
 
 
@@ -21506,7 +21136,6 @@ module.exports = {
 /***/ 5170:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 // https://github.com/Ethan-Arrowood/undici-fetch
 
 
@@ -23786,7 +23415,6 @@ module.exports = {
 /***/ 610:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 /* globals AbortController */
 
 
@@ -24831,7 +24459,6 @@ module.exports = { Request, makeRequest, fromInnerRequest, cloneRequest }
 /***/ 2583:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = __nccwpck_require__(2991)
@@ -25449,7 +25076,6 @@ module.exports = {
 /***/ 749:
 /***/ ((module) => {
 
-"use strict";
 
 
 module.exports = {
@@ -25466,7 +25092,6 @@ module.exports = {
 /***/ 1310:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Transform } = __nccwpck_require__(4492)
@@ -27106,7 +26731,6 @@ module.exports = {
 /***/ 4890:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { types, inspect } = __nccwpck_require__(7261)
@@ -27809,7 +27433,6 @@ module.exports = {
 /***/ 352:
 /***/ ((module) => {
 
-"use strict";
 
 
 /**
@@ -28107,7 +27730,6 @@ module.exports = {
 /***/ 5658:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -28459,7 +28081,6 @@ module.exports = {
 /***/ 9231:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { webidl } = __nccwpck_require__(4890)
@@ -28545,7 +28166,6 @@ module.exports = {
 /***/ 6383:
 /***/ ((module) => {
 
-"use strict";
 
 
 module.exports = {
@@ -28563,7 +28183,6 @@ module.exports = {
 /***/ 7445:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const {
@@ -28962,7 +28581,6 @@ module.exports = {
 /***/ 8380:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { uid, states, sentCloseFrameState, emptyBuffer, opcodes } = __nccwpck_require__(3587)
@@ -29341,7 +28959,6 @@ module.exports = {
 /***/ 3587:
 /***/ ((module) => {
 
-"use strict";
 
 
 // This is a Globally Unique Identifier unique used
@@ -29415,7 +29032,6 @@ module.exports = {
 /***/ 5033:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { webidl } = __nccwpck_require__(4890)
@@ -29752,7 +29368,6 @@ module.exports = {
 /***/ 2391:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { maxUnsigned16Bit } = __nccwpck_require__(3587)
@@ -29856,7 +29471,6 @@ module.exports = {
 /***/ 8236:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { createInflateRaw, Z_DEFAULT_WINDOWBITS } = __nccwpck_require__(5628)
@@ -29934,7 +29548,6 @@ module.exports = { PerMessageDeflate }
 /***/ 5442:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { Writable } = __nccwpck_require__(4492)
@@ -30366,7 +29979,6 @@ module.exports = {
 /***/ 4821:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { WebsocketFrameSend } = __nccwpck_require__(2391)
@@ -30478,7 +30090,6 @@ module.exports = { SendQueue }
 /***/ 9769:
 /***/ ((module) => {
 
-"use strict";
 
 
 module.exports = {
@@ -30498,7 +30109,6 @@ module.exports = {
 /***/ 9902:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = __nccwpck_require__(9769)
@@ -30820,7 +30430,6 @@ module.exports = {
 /***/ 2846:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
-"use strict";
 
 
 const { webidl } = __nccwpck_require__(4890)
@@ -31413,1025 +31022,247 @@ module.exports = {
 
 /***/ }),
 
-/***/ 1662:
-/***/ ((__unused_webpack_module, exports) => {
-
-"use strict";
-
-/**
- * Pure helpers for the `lfs-mode` input. Kept in a dedicated module so the
- * jest tests can import them without pulling in `@actions/github` and its
- * ESM-only `@octokit/*` transitive deps.
- */
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.buildMirrorLFSArgs = exports.parseLFSMode = exports.usesMirrorLFSCache = exports.lfsMirrorModes = exports.lfsModes = void 0;
-exports.lfsModes = ['default', 'ref', 'recent', 'skip-cache'];
-exports.lfsMirrorModes = ['default', 'ref', 'recent'];
-function usesMirrorLFSCache(mode) {
-    return mode !== 'skip-cache';
-}
-exports.usesMirrorLFSCache = usesMirrorLFSCache;
-/**
- * Parse an `lfs-mode` action input.
- *
- * Returns the matching LFSMode or `undefined` if the input is not a recognised
- * mode. Matching is case-insensitive. The empty string is treated as missing
- * input and returns the default mode.
- */
-function parseLFSMode(input) {
-    const normalized = (input || 'default').toLowerCase();
-    if (exports.lfsModes.includes(normalized)) {
-        return normalized;
-    }
-    return undefined;
-}
-exports.parseLFSMode = parseLFSMode;
-/**
- * Build the `git lfs fetch` arg list to run against the cached mirror for a
- * given LFS mode.
- *
- * - `default`: `git lfs fetch origin` (fetches LFS for every ref the preceding
- *   `git fetch` updated; cheap on warm caches, expensive on cold caches).
- * - `ref`: `git lfs fetch origin <mirrorRef>` (scoped to the requested ref).
- * - `recent`: `git lfs fetch --recent origin` (bounded by `lfs.fetchrecent*`
- *   git config; warms recent activity without unbounded cost).
- */
-function buildMirrorLFSArgs(mirrorDir, lfsMode, mirrorRef) {
-    const base = ['--git-dir', mirrorDir, 'lfs', 'fetch'];
-    switch (lfsMode) {
-        case 'ref':
-            return [...base, 'origin', mirrorRef];
-        case 'recent':
-            return [...base, '--recent', 'origin'];
-        case 'default':
-            return [...base, 'origin'];
-    }
-}
-exports.buildMirrorLFSArgs = buildMirrorLFSArgs;
-
-
-/***/ }),
-
-/***/ 399:
-/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
-
-"use strict";
-
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.main = void 0;
-const core = __importStar(__nccwpck_require__(2186));
-const github = __importStar(__nccwpck_require__(5438));
-const exec = __importStar(__nccwpck_require__(1514));
-const fs = __importStar(__nccwpck_require__(7561));
-const path = __importStar(__nccwpck_require__(9411));
-const lfs_1 = __nccwpck_require__(1662);
-const version = 'v2';
-async function main() {
-    try {
-        const config = parseInputConfig();
-        const gitMirrorPath = process.env.NSC_GIT_MIRROR;
-        core.debug(`Git mirror path ${gitMirrorPath}`);
-        if (!gitMirrorPath || !fs.existsSync(gitMirrorPath)) {
-            let hint = `Please update your \x1b[1mruns-on\x1b[0m labels. E.g.:
-      
-  \x1b[32mruns-on\x1b[34m:\x1b[0m
-    - \x1b[34mnscloud-ubuntu-22.04-amd64-8x16-\x1b[1mwith-cache\x1b[0m
-    - \x1b[34m\x1b[1mnscloud-git-mirror-5gb\x1b[0m`;
-            if (process.env.NSC_RUNNER_PROFILE_INFO) {
-                hint = 'Please enable \x1b[1mGit repository checkouts\x1b[0m in your runner profile cache settings.';
-            }
-            throw new Error(`nscloud-checkout-action requires Git caching to be enabled.
-
-${hint}
-
-See also https://namespace.so/docs/solutions/github-actions/caching#git-checkouts`);
-        }
-        const workspacePath = process.env.GITHUB_WORKSPACE;
-        core.debug(`Workspace path ${workspacePath}`);
-        if (!workspacePath || !fs.existsSync(workspacePath)) {
-            throw new Error(`GitHub Runner workspace is not set GITHUB_WORKSPACE = ${workspacePath}.`);
-        }
-        core.startGroup('Set up Git configuration');
-        // Set authentication
-        await configGitAuth(config.token, { global: true });
-        core.endGroup();
-        core.startGroup('Update checkout cache');
-        const mirrorRoot = path.join(gitMirrorPath, version);
-        core.debug(`Mirror root: ${mirrorRoot}`);
-        try {
-            if (!fs.existsSync(mirrorRoot)) {
-                fs.mkdirSync(mirrorRoot);
-                fs.chmodSync(mirrorRoot, 0o777);
-            }
-            else {
-                // Ensure the version root (e.g. v2/) is writable by all users, so that other uids
-                // can create their own cache subdirectories.
-                await ensureMirrorRootWritable(mirrorRoot);
-            }
-        }
-        catch (error) {
-            core.warning(`Failed to prepare mirror root ${mirrorRoot}: ${error instanceof Error ? error.message : error}`);
-        }
-        // Prepare mirror if it does not exist
-        // Layout depends on version:
-        // v1/ path was introduced with v1 tag because the way we cloned the mirror in v0 was not
-        // compatible with caching submodules, so we had to change the mirror repo directory to force a re-clone.
-        // v2/ path was introduced to fix a bug in the way a shallow mirror repo worked when referenced by a cloned
-        // repo with submodules, in that case caching did not happen, so we restore in v2 the mirror repo as is used to be in v0
-        // and not attempt to cache also recursive submodules.
-        const remoteURL = `https://token@github.com/${config.owner}/${config.repo}.git`;
-        core.debug(`Remote URL: ${remoteURL}`);
-        const mirrorDir = path.join(mirrorRoot, mirrorSubdir(config));
-        core.debug(`Mirror dir: ${mirrorDir}`);
-        if (!fs.existsSync(mirrorDir)) {
-            fs.mkdirSync(mirrorDir, { recursive: true });
-            if (config.mirrorRefspec.length > 0) {
-                // Narrowed cold clone. A full `git clone --mirror` pulls every ref and
-                // all history; for a large monorepo that can be many GB, which is both
-                // slow on a cold cache and may not fit / persist in the git-mirror
-                // volume (forcing a re-clone every run). When mirror-refspec is set the
-                // caller only wants a handful of refs, so init a bare repo and let the
-                // incremental fetch below populate it with the requested refspec only.
-                await execWithGitEnv('git', ['init', '--bare', mirrorDir], 1);
-                await execWithGitEnv('git', ['--git-dir', mirrorDir, 'remote', 'add', 'origin', remoteURL], 1);
-            }
-            else {
-                await execWithGitEnv('git', ['clone', '--mirror', '--', remoteURL, mirrorDir], config.maxAttempts);
-            }
-        }
-        // Allow fetching a commit by SHA that isn't currently a ref tip in the
-        // mirror (e.g. a PR merge commit that's since been superseded, but is
-        // still reachable from mirrored history). Without this, a local fetch by
-        // SHA from the mirror is rejected and always falls back to origin even
-        // when the mirror already has the object. Set unconditionally (cheap, a
-        // local config write) so mirrors cached from before this change pick it
-        // up too.
-        await execWithGitEnv('git', ['--git-dir', mirrorDir, 'config', 'uploadpack.allowReachableSHA1InWant', 'true'], 1);
-        // Fetch commits for mirror
-        const mirrorFetchArgs = ['-c', 'protocol.version=2', '--git-dir', mirrorDir, 'fetch', '--no-recurse-submodules', '--prune'];
-        if (config.mirrorRefspec.length === 0 || config.mirrorRefspec.some(rs => rs.includes('refs/tags/'))) {
-            mirrorFetchArgs.push('--prune-tags');
-        }
-        mirrorFetchArgs.push('origin');
-        mirrorFetchArgs.push(...config.mirrorRefspec);
-        await execWithGitEnv('git', mirrorFetchArgs, config.maxAttempts);
-        // Resolve references against the mirror
-        const checkoutInfo = await getCheckoutInfo(config.ref, config.commit, config.fetchDepth, mirrorDir, config.mirrorRefspec);
-        if (config.downloadGitLFS && (0, lfs_1.usesMirrorLFSCache)(config.lfsMode)) {
-            const mirrorLFSArgs = (0, lfs_1.buildMirrorLFSArgs)(mirrorDir, config.lfsMode, checkoutInfo.originalRef);
-            await execWithGitEnv('git', mirrorLFSArgs, config.maxAttempts);
-        }
-        core.endGroup();
-        if (core.isDebug()) {
-            core.startGroup('Mirrored refs');
-            await execWithGitEnv('git', ['--git-dir', mirrorDir, 'show-ref'], 1);
-            core.endGroup();
-        }
-        core.startGroup('Fetch using the cache');
-        // Prepare repo dir
-        let repoDir = workspacePath;
-        if (config.targetPath) {
-            repoDir = path.join(workspacePath, config.targetPath);
-        }
-        // Clone the repo.
-        // We don't use git-clone to have full control over the configuration of remote
-        // and what we are fetching from the remote vs the mirror (see NSL-6774, NSL-6725, NSL-6825).
-        await execWithGitEnv('git', ['-c', 'advice.defaultBranchName=false', 'init', repoDir], 1);
-        await execWithGitEnv('git', ['config', '--global', '--add', 'safe.directory', repoDir], 1);
-        const gitRepoFlags = ['--git-dir', `${repoDir}/.git`, '--work-tree', repoDir];
-        await execWithGitEnv('git', [...gitRepoFlags, 'remote', 'add', 'origin', remoteURL], 1);
-        if (config.downloadGitLFS && !config.dissociateMainRepo && (0, lfs_1.usesMirrorLFSCache)(config.lfsMode)) {
-            const mirrorLFSStorage = path.join(mirrorDir, 'lfs');
-            await execWithGitEnv('git', [...gitRepoFlags, 'config', 'lfs.storage', mirrorLFSStorage], 1);
-        }
-        // Fetch the refs.
-        //
-        // Fast path: when a single exact ref/commit is requested (fetch-depth > 0
-        // always resolves to exactly one target, never a wildcard refspec) and
-        // the mirror already has that commit, skip running `git fetch` at all.
-        // Objects are visible through the alternates below, so we only need to
-        // point the local ref at the resolved SHA (or, for a bare-commit target,
-        // nothing at all — `git checkout <sha>` works directly against the
-        // alternate object store). This is faster than even a local `git fetch`,
-        // which still pays for pack negotiation despite transferring nothing.
-        //
-        // Note this intentionally does not create a `.git/shallow` boundary, so
-        // the resulting checkout has the mirror's full history reachable via the
-        // alternates rather than being a true shallow clone, even though
-        // fetch-depth requested one.
-        //
-        // Falls back to a local fetch from the mirror, and then to origin, when
-        // the mirror doesn't have what we asked for (e.g. a commit that's no
-        // longer reachable from any ref, such as an orphaned commit or a deleted
-        // PR, a ref excluded by a narrowed mirror-refspec, or a wildcard refspec
-        // from a full/deep checkout).
-        const fetchDepthFlags = [];
-        if (config.fetchDepth > 0) {
-            fetchDepthFlags.push('--depth', config.fetchDepth.toString());
-        }
-        // Shallow fetches already omit tags; skip-tags also disables tag-following
-        // on full-history fetches (otherwise tags pointing at fetched commits appear).
-        if (config.fetchDepth > 0 || config.skipTags) {
-            fetchDepthFlags.push('--no-tags');
-        }
-        const filterFlags = config.filter === '' ? [] : ['--filter', config.filter];
-        const referenceEnv = {
-            GIT_ALTERNATE_OBJECT_DIRECTORIES: path.join(mirrorDir, 'objects')
-        };
-        let linkedFromMirrorDirectly = false;
-        if (config.fetchDepth > 0) {
-            const soleFetchRef = checkoutInfo.fetchRefs[0];
-            const colonIndex = soleFetchRef.indexOf(':');
-            const target = colonIndex === -1 ? soleFetchRef : soleFetchRef.substring(1, colonIndex);
-            try {
-                const { stdout } = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--verify', `${target}^{commit}`]);
-                const sha = stdout.trim();
-                if (colonIndex !== -1) {
-                    await execWithGitEnv('git', [...gitRepoFlags, 'update-ref', checkoutInfo.pointerRef, sha], 1, { env: referenceEnv });
-                }
-                linkedFromMirrorDirectly = true;
-            }
-            catch (error) {
-                core.debug(`Mirror doesn't have ${target} directly, falling back to fetch: ${error instanceof Error ? error.message : error}`);
-            }
-        }
-        if (!linkedFromMirrorDirectly) {
-            const fetchArgs = [...gitRepoFlags, 'fetch', '-v', '--prune', '--progress', '--no-recurse-submodules', ...fetchDepthFlags, ...filterFlags];
-            try {
-                await execWithGitEnv('git', [...fetchArgs, mirrorDir, ...checkoutInfo.fetchRefs], 1, { env: referenceEnv });
-            }
-            catch (error) {
-                core.debug(`Local fetch from mirror failed, falling back to origin: ${error instanceof Error ? error.message : error}`);
-                await execWithGitEnv('git', [...fetchArgs, 'origin', ...checkoutInfo.fetchRefs], config.maxAttempts, { env: referenceEnv });
-            }
-        }
-        core.endGroup();
-        // If Git LFS is required, download objects. This should use the mirror cached LFS objects.
-        if (config.downloadGitLFS) {
-            core.startGroup('Fetch LFS resources');
-            await execWithGitEnv('git', [...gitRepoFlags, 'lfs', 'fetch', 'origin', checkoutInfo.pointerRef], config.maxAttempts, {
-                env: referenceEnv
-            });
-            core.endGroup();
-        }
-        // Write the configuration to use the mirror always.
-        if (config.dissociateMainRepo) {
-            core.startGroup(`Dissociate checkout from cache`);
-            // No retries: repack is a local operation
-            await execWithGitEnv('git', [...gitRepoFlags, 'repack', '-a', '-d'], 1, { env: referenceEnv });
-            core.endGroup();
-        }
-        else {
-            const alternatesPath = path.join(repoDir, '.git/objects/info/alternates');
-            fs.writeFileSync(alternatesPath, path.join(mirrorDir, 'objects'));
-        }
-        // Configure sparse checkout if requested.
-        // Implementation matches actions/checkout to ensure identical behavior:
-        // https://github.com/actions/checkout/blob/main/src/git-command-manager.ts#L202-L221
-        if (config.sparseCheckout.length > 0) {
-            core.startGroup('Configure sparse checkout');
-            if (config.sparseCheckoutConeMode) {
-                // Cone mode: `git sparse-checkout set` uses cone mode by default in git 2.37+
-                // and does NOT include root directory files unless "." is specified.
-                await execWithGitEnv('git', [...gitRepoFlags, 'sparse-checkout', 'set', ...config.sparseCheckout], 1);
-            }
-            else {
-                // Non-cone mode: write patterns directly to sparse-checkout file.
-                // This allows gitignore-style patterns and excludes root files when patterns use "/" prefix.
-                await execWithGitEnv('git', [...gitRepoFlags, 'config', 'core.sparseCheckout', 'true'], 1);
-                const sparseCheckoutPathOutput = await getExecOutputWithGitEnv('git', [...gitRepoFlags, 'rev-parse', '--git-path', 'info/sparse-checkout']);
-                const gitPath = sparseCheckoutPathOutput.stdout.trim();
-                const sparseCheckoutPath = path.isAbsolute(gitPath) ? gitPath : path.join(repoDir, gitPath);
-                fs.appendFileSync(sparseCheckoutPath, `\n${config.sparseCheckout.join('\n')}\n`);
-            }
-            core.endGroup();
-        }
-        core.startGroup(`Check out ${checkoutInfo.pointerRef}`);
-        // Checkout the ref
-        const smudgeEnv = { GIT_LFS_SKIP_SMUDGE: config.downloadGitLFS ? '0' : '1' };
-        const startBranchFlags = checkoutInfo.startBranch ? ['-B', checkoutInfo.startBranch] : [];
-        // No retries: checkout is a local operation
-        await execWithGitEnv('git', [...gitRepoFlags, 'checkout', '--progress', '--force', ...startBranchFlags, checkoutInfo.pointerRef], 1, {
-            env: { ...smudgeEnv, ...referenceEnv }
-        });
-        core.endGroup();
-        // Clone submodules in repo
-        if (config.submodules) {
-            core.startGroup('Update submodules');
-            await gitSubmoduleUpdate(config, gitMirrorPath, repoDir);
-            core.endGroup();
-        }
-        core.startGroup('Reset Git authentication');
-        if (config.persistCredentials) {
-            // Persist authentication in local
-            await configGitAuth(config.token, { repoDir });
-            // Set auth for submodules
-            await configGitAuthForSubmodules(config.token, repoDir);
-        }
-        // Cleanup global authentication config
-        await cleanupGitAuth({ global: true });
-        core.endGroup();
-    }
-    catch (error) {
-        // Fail the workflow run if an error occurs
-        if (error instanceof Error)
-            core.setFailed(error.message);
-    }
-}
-exports.main = main;
-function parseInputConfig() {
-    const result = {};
-    const ownerRepo = core.getInput('repository'); // owner/repository
-    core.debug(`Repository ${ownerRepo}`);
-    const splitRepo = ownerRepo.split('/');
-    result.owner = splitRepo[0];
-    result.repo = splitRepo[1];
-    // Workflow repository?
-    result.isWorkflowRepository = ownerRepo.toUpperCase() === `${github.context.repo.owner}/${github.context.repo.repo}`.toUpperCase();
-    result.ref = core.getInput('ref');
-    result.commit = core.getInput('commit'); // hidden input for testing
-    if (!result.ref) {
-        if (result.isWorkflowRepository) {
-            result.ref = github.context.ref;
-            result.commit = github.context.sha;
-            // Some events have an unqualifed ref. For example when a PR is merged (pull_request closed event),
-            // the ref is unqualifed like "main" instead of "refs/heads/main".
-            if (result.commit && result.ref && !result.ref.startsWith('refs/')) {
-                result.ref = `refs/heads/${result.ref}`;
-            }
-        }
-    }
-    else if (result.ref.match(/^[0-9a-fA-F]{40}$/)) {
-        // SHA
-        result.commit = result.ref;
-        result.ref = '';
-    }
-    core.debug(`Ref ${result.ref}`);
-    core.debug(`Commit ${result.commit}`);
-    result.token = core.getInput('token');
-    result.fetchDepth = Number(core.getInput('fetch-depth'));
-    core.debug(`Depth ${result.fetchDepth}`);
-    result.filter = core.getInput('filter');
-    core.debug(`Filter ${result.filter}`);
-    const sparseCheckoutInput = core.getInput('sparse-checkout');
-    result.sparseCheckout = sparseCheckoutInput
-        ? sparseCheckoutInput
-            .split('\n')
-            .map(s => s.trim())
-            .filter(s => s.length > 0)
-        : [];
-    core.debug(`sparseCheckout = ${JSON.stringify(result.sparseCheckout)}`);
-    result.sparseCheckoutConeMode = core.getInput('sparse-checkout-cone-mode').toUpperCase() !== 'FALSE';
-    core.debug(`sparseCheckoutConeMode = ${result.sparseCheckoutConeMode}`);
-    result.targetPath = core.getInput('path');
-    core.debug(`Path ${result.targetPath}`);
-    // Submodules
-    result.submodules = false;
-    result.nestedSubmodules = false;
-    const submodulesString = (core.getInput('submodules') || '').toUpperCase();
-    if (submodulesString === 'RECURSIVE') {
-        result.submodules = true;
-        result.nestedSubmodules = true;
-    }
-    else if (submodulesString === 'TRUE') {
-        result.submodules = true;
-    }
-    core.debug(`submodules = ${result.submodules}`);
-    core.debug(`recursive submodules = ${result.nestedSubmodules}`);
-    // Dissociate
-    result.dissociateMainRepo = false;
-    result.dissociateSubmodules = false;
-    const dissociateString = (core.getInput('dissociate') || '').toUpperCase();
-    if (dissociateString === 'RECURSIVE') {
-        result.dissociateMainRepo = true;
-        result.dissociateSubmodules = true;
-    }
-    else if (dissociateString === 'TRUE') {
-        result.dissociateMainRepo = true;
-    }
-    core.debug(`dissociateMainRepo = ${result.dissociateMainRepo}`);
-    core.debug(`dissociateSubmodules = ${result.dissociateSubmodules}`);
-    const persistCredentialsString = (core.getInput('persist-credentials') || '').toUpperCase();
-    if (persistCredentialsString === 'TRUE') {
-        result.persistCredentials = true;
-    }
-    else {
-        result.persistCredentials = false;
-    }
-    core.debug(`persistCredentials = ${result.persistCredentials}`);
-    // Download and cache Git LFS objects
-    const downloadGitLFS = (core.getInput('lfs') || '').toUpperCase();
-    if (downloadGitLFS === 'TRUE') {
-        result.downloadGitLFS = true;
-    }
-    else {
-        result.downloadGitLFS = false;
-    }
-    core.debug(`downloadGitLFS = ${result.downloadGitLFS}`);
-    // LFS prefetch strategy for the mirror cache.
-    const lfsModeInput = core.getInput('lfs-mode');
-    const parsedLFSMode = (0, lfs_1.parseLFSMode)(lfsModeInput);
-    if (parsedLFSMode) {
-        result.lfsMode = parsedLFSMode;
-    }
-    else {
-        core.warning(`Unknown lfs-mode '${lfsModeInput}', falling back to 'default'. Valid values: ${lfs_1.lfsModes.join(', ')}`);
-        result.lfsMode = 'default';
-    }
-    core.debug(`lfsMode = ${result.lfsMode}`);
-    result.maxAttempts = Math.max(1, Number(core.getInput('max-attempts')) || 3);
-    core.debug(`maxAttempts = ${result.maxAttempts}`);
-    result.trace = core.getInput('trace').toUpperCase() === 'TRUE';
-    core.debug(`trace = ${result.trace}`);
-    // Default true: abort stalled HTTP transfers via libcurl low-speed limit so
-    // the existing retry path can take over instead of hanging indefinitely.
-    result.cancelStallingGitOperations = core.getInput('cancel-stalling-git-operations').toUpperCase() !== 'FALSE';
-    core.debug(`cancelStallingGitOperations = ${result.cancelStallingGitOperations}`);
-    const mirrorRefspecInput = core.getInput('mirror-refspec');
-    result.mirrorRefspec = mirrorRefspecInput
-        ? mirrorRefspecInput
-            .split('\n')
-            .map(s => s.trim())
-            .filter(s => s.length > 0)
-        : [];
-    core.debug(`mirrorRefspec = ${JSON.stringify(result.mirrorRefspec)}`);
-    result.skipTags = core.getInput('skip-tags').toUpperCase() === 'TRUE';
-    core.debug(`skipTags = ${result.skipTags}`);
-    return result;
-}
-/** Map a mirror-side refspec (+src:dst) to a workspace fetch into refs/remotes/... */
-function mirrorRefspecToWorkspaceFetchRef(refspec) {
-    const forced = refspec.startsWith('+');
-    const body = forced ? refspec.slice(1) : refspec;
-    const colon = body.indexOf(':');
-    if (colon === -1) {
-        return refspec;
-    }
-    const src = body.slice(0, colon);
-    let dst;
-    if (src.startsWith('refs/heads/')) {
-        dst = `refs/remotes/origin/${src.slice('refs/heads/'.length)}`;
-    }
-    else if (src.startsWith('refs/pull/')) {
-        dst = `refs/remotes/pull/${src.slice('refs/pull/'.length)}`;
-    }
-    else if (src.startsWith('refs/tags/')) {
-        dst = src;
-    }
-    else {
-        dst = body.slice(colon + 1);
-    }
-    return `${forced ? '+' : ''}${src}:${dst}`;
-}
-async function getCheckoutInfo(ref, commit, depth, mirrorDir, mirrorRefspec = []) {
-    // Nothing specified => find the default branch and use it as `ref`.
-    if (!ref && !commit) {
-        core.debug('No ref or commit => determine default branch');
-        // Luckily we have a faithful mirror of the remote locally, just resolve its HEAD.
-        const output = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'symbolic-ref', '--quiet', 'HEAD']);
-        ref = output.stdout.trim();
-        core.debug(`Detected default branch ${ref}`);
-    }
-    // Unqualified ref => resolve using normal Git rules.
-    if (ref && !ref.toUpperCase().startsWith('REFS/')) {
-        core.debug('Unqualified ref => resolve');
-        const output = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--verify', '--symbolic-full-name', ref]);
-        ref = output.stdout.trim();
-        core.debug(`Detected fully-qualified ref ${ref}`);
-    }
-    const result = {};
-    // Whether to fetch by the exact commit (default) or by the live ref tip.
-    // Pull ref tips (e.g. refs/pull/41900/merge) are recomputed by GitHub
-    // whenever the base branch moves, so the event's SHA can go stale/
-    // unreachable by the time this job's mirror sync runs. Resolve those via
-    // the ref we just synced into the mirror instead of the possibly-diverged
-    // event SHA. Branches and tags keep pinning to the exact commit, since
-    // that's the specific point in history the workflow run is expected to see.
-    let preferRefOverCommit = false;
-    // refs/heads/
-    const upperRef = ref.toUpperCase();
-    if (upperRef.startsWith('REFS/HEADS/')) {
-        core.debug('Processing branch ref');
-        const branch = ref.substring('refs/heads/'.length);
-        result.originalRef = ref;
-        result.pointerRef = `refs/remotes/origin/${branch}`;
-        result.startBranch = branch;
-    }
-    // refs/pull/
-    else if (upperRef.startsWith('REFS/PULL/')) {
-        core.debug('Processing pull ref');
-        const branch = ref.substring('refs/pull/'.length);
-        result.originalRef = ref;
-        result.pointerRef = `refs/remotes/pull/${branch}`;
-        preferRefOverCommit = true;
-    }
-    // all other, mostly tags - mirror
-    else if (ref) {
-        core.debug('Processing generic ref');
-        result.originalRef = ref;
-        result.pointerRef = ref;
-    }
-    // no ref, only commit
-    else {
-        core.debug('Processing commit without ref');
-        result.originalRef = commit;
-        result.pointerRef = commit;
-    }
-    const fetchSource = preferRefOverCommit ? ref || commit : commit || ref;
-    if (depth > 0) {
-        // Only fetch the requested ref
-        if (ref) {
-            result.fetchRefs = [`+${fetchSource}:${result.pointerRef}`];
-        }
-        else {
-            result.fetchRefs = [commit];
-        }
-    }
-    else if (mirrorRefspec.length > 0) {
-        // Narrowed mirror sync: only materialize those refs in the workspace.
-        // Without this, fetch-depth: 0 hardcodes +refs/heads/* and pulls every
-        // tip already present in the warm mirror volume.
-        result.fetchRefs = mirrorRefspec.map(mirrorRefspecToWorkspaceFetchRef);
-        if (ref && !upperRef.startsWith('REFS/HEADS/') && !upperRef.startsWith('REFS/TAGS/')) {
-            const extra = `+${fetchSource}:${result.pointerRef}`;
-            if (!result.fetchRefs.includes(extra)) {
-                result.fetchRefs.push(extra);
-            }
-        }
-        else if (!ref && commit) {
-            result.fetchRefs.push(commit);
-        }
-    }
-    else {
-        result.fetchRefs = ['+refs/heads/*:refs/remotes/origin/*', '+refs/tags/*:refs/tags/*'];
-        if (ref && !upperRef.startsWith('REFS/HEADS/') && !upperRef.startsWith('REFS/TAGS/')) {
-            result.fetchRefs.push(`+${fetchSource}:${result.pointerRef}`);
-        }
-        else if (!ref && commit) {
-            // Explicitly fetch the commit when only a SHA was provided
-            // a commit might not be reachable if:
-            // - The branch was force-pushed (old commits become orphaned)
-            // - The branch was deleted
-            // - It's from a closed PR that was never merged
-            result.fetchRefs.push(commit);
-        }
-    }
-    core.debug(`originalRef = ${result.originalRef}`);
-    core.debug(`pointerRef = ${result.pointerRef}`);
-    core.debug(`startBranch = ${result.startBranch}`);
-    core.debug(`fetchRefs = ${result.fetchRefs}`);
-    return result;
-}
-async function configGitAuthForSubmodules(token, repoDir) {
-    // Set authentication
-    const basicCredential = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
-    core.setSecret(basicCredential);
-    await execWithGitEnv('git', [
-        'submodule',
-        'foreach',
-        '--recursive',
-        'sh',
-        '-c',
-        `git config --local --add 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ${basicCredential}'`
-    ], 1, { cwd: repoDir ? repoDir : undefined });
-    await execWithGitEnv('git', ['submodule', 'foreach', '--recursive', 'sh', '-c', `git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'`], 1, { cwd: repoDir ? repoDir : undefined });
-}
-async function configGitAuth(token, opts) {
-    // Set authentication
-    const basicCredential = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
-    core.setSecret(basicCredential);
-    let configSelector = 'global' in opts && opts.global ? '--global' : '--local';
-    const cwd = 'repoDir' in opts ? opts.repoDir : undefined;
-    // (NSL-2981) Remove previous extra auth header if any
-    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'http.https://github.com/.extraheader'], 1, { ignoreReturnCode: true, cwd });
-    await execWithGitEnv('git', ['config', configSelector, '--add', 'http.https://github.com/.extraheader', `AUTHORIZATION: basic ${basicCredential}`], 1, {
-        cwd
-    });
-    await execWithGitEnv('git', ['config', configSelector, '--add', 'url.https://github.com/.insteadOf', 'git@github.com:'], 1, { cwd });
-}
-async function cleanupGitAuth(opts) {
-    let configSelector = 'global' in opts && opts.global ? '--global' : '--local';
-    const cwd = 'repoDir' in opts ? opts.repoDir : undefined;
-    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'http.https://github.com/.extraheader'], 1, { ignoreReturnCode: true, cwd });
-    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'url.https://github.com/.insteadOf'], 1, { ignoreReturnCode: true, cwd });
-}
-// The default runner user uid. This user retains the original cache path (without uid prefix)
-// to avoid cache resets for existing users.
-const defaultRunnerUid = 1001;
-function mirrorSubdir(config) {
-    const repo = `${config.owner}-${config.repo}`;
-    const uid = process.getuid?.();
-    if (uid === undefined || uid === defaultRunnerUid) {
-        // For default runner user (or unknown), skip the uid-x segment
-        // Backwards compatible with caches before this change for the runner user
-        return `${repo}`;
-    }
-    return `uid-${uid}/${repo}`;
-}
-async function ensureMirrorRootWritable(mirrorRoot) {
-    try {
-        fs.accessSync(mirrorRoot, fs.constants.W_OK);
-        core.debug('Mirror root permissions OK');
-    }
-    catch {
-        core.info(`Adjusting permissions of mirror root ${mirrorRoot}`);
-        await exec.exec('sudo', ['chmod', '777', mirrorRoot]);
-    }
-}
-function getGitExecOptions(options) {
-    const gitEnv = {
-        GIT_TERMINAL_PROMPT: '0',
-        GCM_INTERACTIVE: 'Never'
-    };
-    const traceEnabled = core.isDebug() || core.getInput('trace').toUpperCase() === 'TRUE';
-    if (traceEnabled) {
-        gitEnv.GIT_TRACE = '1';
-        gitEnv.GIT_TRACE_PACK_ACCESS = '1';
-    }
-    // Abort HTTP transfers stalled below 1 KB/s for 60s so the existing retry path
-    // (max-attempts) takes over instead of the operation hanging forever. The env
-    // vars are inherited by every git child process, including those spawned by
-    // `git submodule update` and by `nsc git-checkout`. Defer to user-provided
-    // values in process.env so workflow-level overrides win.
-    const cancelStallingEnabled = core.getInput('cancel-stalling-git-operations').toUpperCase() !== 'FALSE';
-    if (cancelStallingEnabled) {
-        if (!process.env.GIT_HTTP_LOW_SPEED_LIMIT) {
-            gitEnv.GIT_HTTP_LOW_SPEED_LIMIT = '1000';
-        }
-        if (!process.env.GIT_HTTP_LOW_SPEED_TIME) {
-            gitEnv.GIT_HTTP_LOW_SPEED_TIME = '60';
-        }
-    }
-    return {
-        ...options,
-        env: {
-            ...process.env,
-            ...gitEnv,
-            ...options?.env
-        }
-    };
-}
-// Similar to exec.exec, but options.env is interpreted as variables to add (as opposed to replacing the env).
-async function execWithGitEnv(commandLine, args, maxAttempts, options) {
-    const execOptions = getGitExecOptions(options);
-    let lastError;
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        try {
-            return await exec.exec(commandLine, args, execOptions);
-        }
-        catch (error) {
-            lastError = error instanceof Error ? error : new Error(String(error));
-            if (attempt < maxAttempts) {
-                const delay = attempt * 1000;
-                core.warning(`Command failed (attempt ${attempt}/${maxAttempts}), retrying in ${delay}ms: ${lastError.message}`);
-                await new Promise(resolve => setTimeout(resolve, delay));
-            }
-        }
-    }
-    throw lastError;
-}
-async function getExecOutputWithGitEnv(commandLine, args, options) {
-    return exec.getExecOutput(commandLine, args, getGitExecOptions(options));
-}
-async function gitSubmoduleUpdate(config, mirrorDir, repoDir) {
-    const recursiveFlag = config.nestedSubmodules ? ['--recurse'] : [];
-    const fetchDepthFlag = config.fetchDepth <= 0 ? [] : ['--depth', config.fetchDepth.toString()];
-    const filterFlags = config.filter === '' ? [] : ['--filter', config.filter];
-    const dissociateFlag = config.dissociateSubmodules ? ['--dissociate'] : [];
-    const debugFlag = core.isDebug() ? ['--debug_to_console'] : [];
-    await execWithGitEnv('nsc', [
-        'git-checkout',
-        'update-submodules',
-        '--mirror_base_path',
-        mirrorDir,
-        '--repository_path',
-        repoDir,
-        ...recursiveFlag,
-        ...fetchDepthFlag,
-        ...filterFlags,
-        ...dissociateFlag,
-        ...debugFlag
-    ], config.maxAttempts);
-}
-
-
-/***/ }),
-
 /***/ 9491:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("assert");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("assert");
 
 /***/ }),
 
 /***/ 2081:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("child_process");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("child_process");
 
 /***/ }),
 
 /***/ 6113:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("crypto");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("crypto");
 
 /***/ }),
 
 /***/ 2361:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("events");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("events");
 
 /***/ }),
 
 /***/ 7147:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("fs");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("fs");
 
 /***/ }),
 
 /***/ 3685:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("http");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("http");
 
 /***/ }),
 
 /***/ 5687:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("https");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("https");
 
 /***/ }),
 
 /***/ 1808:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("net");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("net");
 
 /***/ }),
 
 /***/ 8061:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:assert");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:assert");
 
 /***/ }),
 
 /***/ 2761:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:async_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:async_hooks");
 
 /***/ }),
 
 /***/ 2254:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:buffer");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:buffer");
 
 /***/ }),
 
 /***/ 27:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:console");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:console");
 
 /***/ }),
 
 /***/ 6005:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:crypto");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:crypto");
 
 /***/ }),
 
 /***/ 5714:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:diagnostics_channel");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:diagnostics_channel");
 
 /***/ }),
 
 /***/ 604:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:dns");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:dns");
 
 /***/ }),
 
 /***/ 5673:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:events");
-
-/***/ }),
-
-/***/ 7561:
-/***/ ((module) => {
-
-"use strict";
-module.exports = require("node:fs");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:events");
 
 /***/ }),
 
 /***/ 8849:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:http");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http");
 
 /***/ }),
 
 /***/ 2725:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:http2");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http2");
 
 /***/ }),
 
 /***/ 7503:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:net");
-
-/***/ }),
-
-/***/ 9411:
-/***/ ((module) => {
-
-"use strict";
-module.exports = require("node:path");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:net");
 
 /***/ }),
 
 /***/ 8846:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:perf_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:perf_hooks");
 
 /***/ }),
 
 /***/ 9630:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:querystring");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:querystring");
 
 /***/ }),
 
 /***/ 4492:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:stream");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream");
 
 /***/ }),
 
 /***/ 1764:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:tls");
 
 /***/ }),
 
 /***/ 1041:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:url");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:url");
 
 /***/ }),
 
 /***/ 7261:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:util");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util");
 
 /***/ }),
 
 /***/ 3746:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:util/types");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util/types");
 
 /***/ }),
 
 /***/ 4086:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:worker_threads");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:worker_threads");
 
 /***/ }),
 
 /***/ 5628:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("node:zlib");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:zlib");
 
 /***/ }),
 
 /***/ 2037:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("os");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
 
 /***/ }),
 
 /***/ 1017:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("path");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("path");
 
 /***/ }),
 
 /***/ 1576:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("string_decoder");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("string_decoder");
 
 /***/ }),
 
 /***/ 9512:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("timers");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("timers");
 
 /***/ }),
 
 /***/ 4404:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("tls");
 
 /***/ }),
 
 /***/ 3837:
 /***/ ((module) => {
 
-"use strict";
-module.exports = require("util");
+module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 
 /***/ }),
 
 /***/ 7263:
 /***/ ((module) => {
 
-"use strict";
 var __webpack_unused_export__;
 
 
@@ -32604,20 +31435,166 @@ module.exports.As = safeParse
 __webpack_unused_export__ = defaultContentType
 
 
-/***/ }),
+/***/ })
 
-/***/ 8570:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
+/******/ });
+/************************************************************************/
+/******/ // The module cache
+/******/ var __webpack_module_cache__ = {};
+/******/ 
+/******/ // The require function
+/******/ function __nccwpck_require__(moduleId) {
+/******/ 	// Check if module is in cache
+/******/ 	var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 	if (cachedModule !== undefined) {
+/******/ 		return cachedModule.exports;
+/******/ 	}
+/******/ 	// Create a new module (and put it into the cache)
+/******/ 	var module = __webpack_module_cache__[moduleId] = {
+/******/ 		// no module.id needed
+/******/ 		// no module.loaded needed
+/******/ 		exports: {}
+/******/ 	};
+/******/ 
+/******/ 	// Execute the module function
+/******/ 	var threw = true;
+/******/ 	try {
+/******/ 		__webpack_modules__[moduleId].call(module.exports, module, module.exports, __nccwpck_require__);
+/******/ 		threw = false;
+/******/ 	} finally {
+/******/ 		if(threw) delete __webpack_module_cache__[moduleId];
+/******/ 	}
+/******/ 
+/******/ 	// Return the exports of the module
+/******/ 	return module.exports;
+/******/ }
+/******/ 
+/************************************************************************/
+/******/ /* webpack/runtime/compat */
+/******/ 
+/******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = new URL('.', import.meta.url).pathname.slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
+/******/ 
+/************************************************************************/
+var __webpack_exports__ = {};
+// This entry need to be wrapped in an IIFE because it need to be isolated against other modules in the chunk.
+(() => {
 
-"use strict";
-// ESM COMPAT FLAG
-__nccwpck_require__.r(__webpack_exports__);
+// EXTERNAL MODULE: ./node_modules/@actions/core/lib/core.js
+var core = __nccwpck_require__(2186);
+// EXTERNAL MODULE: external "fs"
+var external_fs_ = __nccwpck_require__(7147);
+// EXTERNAL MODULE: external "os"
+var external_os_ = __nccwpck_require__(2037);
+;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/context.js
 
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  "Octokit": () => (/* binding */ Octokit)
-});
 
+class Context {
+    /**
+     * Hydrate the context from the environment
+     */
+    constructor() {
+        var _a, _b, _c;
+        this.payload = {};
+        if (process.env.GITHUB_EVENT_PATH) {
+            if ((0,external_fs_.existsSync)(process.env.GITHUB_EVENT_PATH)) {
+                this.payload = JSON.parse((0,external_fs_.readFileSync)(process.env.GITHUB_EVENT_PATH, { encoding: 'utf8' }));
+            }
+            else {
+                const path = process.env.GITHUB_EVENT_PATH;
+                process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${external_os_.EOL}`);
+            }
+        }
+        this.eventName = process.env.GITHUB_EVENT_NAME;
+        this.sha = process.env.GITHUB_SHA;
+        this.ref = process.env.GITHUB_REF;
+        this.workflow = process.env.GITHUB_WORKFLOW;
+        this.action = process.env.GITHUB_ACTION;
+        this.actor = process.env.GITHUB_ACTOR;
+        this.job = process.env.GITHUB_JOB;
+        this.runAttempt = parseInt(process.env.GITHUB_RUN_ATTEMPT, 10);
+        this.runNumber = parseInt(process.env.GITHUB_RUN_NUMBER, 10);
+        this.runId = parseInt(process.env.GITHUB_RUN_ID, 10);
+        this.apiUrl = (_a = process.env.GITHUB_API_URL) !== null && _a !== void 0 ? _a : `https://api.github.com`;
+        this.serverUrl = (_b = process.env.GITHUB_SERVER_URL) !== null && _b !== void 0 ? _b : `https://github.com`;
+        this.graphqlUrl =
+            (_c = process.env.GITHUB_GRAPHQL_URL) !== null && _c !== void 0 ? _c : `https://api.github.com/graphql`;
+    }
+    get issue() {
+        const payload = this.payload;
+        return Object.assign(Object.assign({}, this.repo), { number: (payload.issue || payload.pull_request || payload).number });
+    }
+    get repo() {
+        if (process.env.GITHUB_REPOSITORY) {
+            const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
+            return { owner, repo };
+        }
+        if (this.payload.repository) {
+            return {
+                owner: this.payload.repository.owner.login,
+                repo: this.payload.repository.name
+            };
+        }
+        throw new Error("context.repo requires a GITHUB_REPOSITORY environment variable like 'owner/repo'");
+    }
+}
+//# sourceMappingURL=context.js.map
+// EXTERNAL MODULE: ./node_modules/@actions/http-client/lib/index.js
+var lib = __nccwpck_require__(6255);
+// EXTERNAL MODULE: ./node_modules/undici/index.js
+var undici = __nccwpck_require__(1773);
+;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/internal/utils.js
+var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+
+
+function getAuthString(token, options) {
+    if (!token && !options.auth) {
+        throw new Error('Parameter token or opts.auth is required');
+    }
+    else if (token && options.auth) {
+        throw new Error('Parameters token and opts.auth may not both be specified');
+    }
+    return typeof options.auth === 'string' ? options.auth : `token ${token}`;
+}
+function getProxyAgent(destinationUrl) {
+    const hc = new lib.HttpClient();
+    return hc.getAgent(destinationUrl);
+}
+function getProxyAgentDispatcher(destinationUrl) {
+    const hc = new lib.HttpClient();
+    return hc.getAgentDispatcher(destinationUrl);
+}
+function getProxyFetch(destinationUrl) {
+    const httpDispatcher = getProxyAgentDispatcher(destinationUrl);
+    const proxyFetch = (url, opts) => __awaiter(this, void 0, void 0, function* () {
+        return (0,undici.fetch)(url, Object.assign(Object.assign({}, opts), { dispatcher: httpDispatcher }));
+    });
+    return proxyFetch;
+}
+function getApiBaseUrl() {
+    return process.env['GITHUB_API_URL'] || 'https://api.github.com';
+}
+function getUserAgentWithOrchestrationId(baseUserAgent) {
+    var _a;
+    const orchId = (_a = process.env['ACTIONS_ORCHESTRATION_ID']) === null || _a === void 0 ? void 0 : _a.trim();
+    if (orchId) {
+        const sanitizedId = orchId.replace(/[^a-z0-9_.-]/gi, '_');
+        const tag = `actions_orchestration_id/${sanitizedId}`;
+        if (baseUserAgent === null || baseUserAgent === void 0 ? void 0 : baseUserAgent.includes(tag))
+            return baseUserAgent;
+        const ua = baseUserAgent ? `${baseUserAgent} ` : '';
+        return `${ua}${tag}`;
+    }
+    return baseUserAgent;
+}
+//# sourceMappingURL=utils.js.map
 ;// CONCATENATED MODULE: ./node_modules/universal-user-agent/index.js
 function getUserAgent() {
   if (typeof navigator === "object" && "userAgent" in navigator) {
@@ -33696,449 +32673,8 @@ class Octokit {
 }
 
 
-
-/***/ }),
-
-/***/ 9424:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
-
-"use strict";
-__nccwpck_require__.r(__webpack_exports__);
-/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
-/* harmony export */   "composePaginateRest": () => (/* binding */ composePaginateRest),
-/* harmony export */   "isPaginatingEndpoint": () => (/* binding */ isPaginatingEndpoint),
-/* harmony export */   "paginateRest": () => (/* binding */ paginateRest),
-/* harmony export */   "paginatingEndpoints": () => (/* binding */ paginatingEndpoints)
-/* harmony export */ });
-// pkg/dist-src/version.js
-var VERSION = "0.0.0-development";
-
-// pkg/dist-src/normalize-paginated-list-response.js
-function normalizePaginatedListResponse(response) {
-  if (!response.data) {
-    return {
-      ...response,
-      data: []
-    };
-  }
-  const responseNeedsNormalization = ("total_count" in response.data || "total_commits" in response.data) && !("url" in response.data);
-  if (!responseNeedsNormalization) return response;
-  const incompleteResults = response.data.incomplete_results;
-  const repositorySelection = response.data.repository_selection;
-  const totalCount = response.data.total_count;
-  const totalCommits = response.data.total_commits;
-  delete response.data.incomplete_results;
-  delete response.data.repository_selection;
-  delete response.data.total_count;
-  delete response.data.total_commits;
-  const namespaceKey = Object.keys(response.data)[0];
-  const data = response.data[namespaceKey];
-  response.data = data;
-  if (typeof incompleteResults !== "undefined") {
-    response.data.incomplete_results = incompleteResults;
-  }
-  if (typeof repositorySelection !== "undefined") {
-    response.data.repository_selection = repositorySelection;
-  }
-  response.data.total_count = totalCount;
-  response.data.total_commits = totalCommits;
-  return response;
-}
-
-// pkg/dist-src/iterator.js
-function iterator(octokit, route, parameters) {
-  const options = typeof route === "function" ? route.endpoint(parameters) : octokit.request.endpoint(route, parameters);
-  const requestMethod = typeof route === "function" ? route : octokit.request;
-  const method = options.method;
-  const headers = options.headers;
-  let url = options.url;
-  return {
-    [Symbol.asyncIterator]: () => ({
-      async next() {
-        if (!url) return { done: true };
-        try {
-          const response = await requestMethod({ method, url, headers });
-          const normalizedResponse = normalizePaginatedListResponse(response);
-          url = ((normalizedResponse.headers.link || "").match(
-            /<([^<>]+)>;\s*rel="next"/
-          ) || [])[1];
-          if (!url && "total_commits" in normalizedResponse.data) {
-            const parsedUrl = new URL(normalizedResponse.url);
-            const params = parsedUrl.searchParams;
-            const page = parseInt(params.get("page") || "1", 10);
-            const per_page = parseInt(params.get("per_page") || "250", 10);
-            if (page * per_page < normalizedResponse.data.total_commits) {
-              params.set("page", String(page + 1));
-              url = parsedUrl.toString();
-            }
-          }
-          return { value: normalizedResponse };
-        } catch (error) {
-          if (error.status !== 409) throw error;
-          url = "";
-          return {
-            value: {
-              status: 200,
-              headers: {},
-              data: []
-            }
-          };
-        }
-      }
-    })
-  };
-}
-
-// pkg/dist-src/paginate.js
-function paginate(octokit, route, parameters, mapFn) {
-  if (typeof parameters === "function") {
-    mapFn = parameters;
-    parameters = void 0;
-  }
-  return gather(
-    octokit,
-    [],
-    iterator(octokit, route, parameters)[Symbol.asyncIterator](),
-    mapFn
-  );
-}
-function gather(octokit, results, iterator2, mapFn) {
-  return iterator2.next().then((result) => {
-    if (result.done) {
-      return results;
-    }
-    let earlyExit = false;
-    function done() {
-      earlyExit = true;
-    }
-    results = results.concat(
-      mapFn ? mapFn(result.value, done) : result.value.data
-    );
-    if (earlyExit) {
-      return results;
-    }
-    return gather(octokit, results, iterator2, mapFn);
-  });
-}
-
-// pkg/dist-src/compose-paginate.js
-var composePaginateRest = Object.assign(paginate, {
-  iterator
-});
-
-// pkg/dist-src/generated/paginating-endpoints.js
-var paginatingEndpoints = [
-  "GET /advisories",
-  "GET /app/hook/deliveries",
-  "GET /app/installation-requests",
-  "GET /app/installations",
-  "GET /assignments/{assignment_id}/accepted_assignments",
-  "GET /classrooms",
-  "GET /classrooms/{classroom_id}/assignments",
-  "GET /enterprises/{enterprise}/code-security/configurations",
-  "GET /enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories",
-  "GET /enterprises/{enterprise}/dependabot/alerts",
-  "GET /enterprises/{enterprise}/teams",
-  "GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships",
-  "GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations",
-  "GET /events",
-  "GET /gists",
-  "GET /gists/public",
-  "GET /gists/starred",
-  "GET /gists/{gist_id}/comments",
-  "GET /gists/{gist_id}/commits",
-  "GET /gists/{gist_id}/forks",
-  "GET /installation/repositories",
-  "GET /issues",
-  "GET /licenses",
-  "GET /marketplace_listing/plans",
-  "GET /marketplace_listing/plans/{plan_id}/accounts",
-  "GET /marketplace_listing/stubbed/plans",
-  "GET /marketplace_listing/stubbed/plans/{plan_id}/accounts",
-  "GET /networks/{owner}/{repo}/events",
-  "GET /notifications",
-  "GET /organizations",
-  "GET /organizations/{org}/dependabot/repository-access",
-  "GET /orgs/{org}/actions/cache/usage-by-repository",
-  "GET /orgs/{org}/actions/hosted-runners",
-  "GET /orgs/{org}/actions/permissions/repositories",
-  "GET /orgs/{org}/actions/permissions/self-hosted-runners/repositories",
-  "GET /orgs/{org}/actions/runner-groups",
-  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners",
-  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories",
-  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners",
-  "GET /orgs/{org}/actions/runners",
-  "GET /orgs/{org}/actions/secrets",
-  "GET /orgs/{org}/actions/secrets/{secret_name}/repositories",
-  "GET /orgs/{org}/actions/variables",
-  "GET /orgs/{org}/actions/variables/{name}/repositories",
-  "GET /orgs/{org}/attestations/repositories",
-  "GET /orgs/{org}/attestations/{subject_digest}",
-  "GET /orgs/{org}/blocks",
-  "GET /orgs/{org}/campaigns",
-  "GET /orgs/{org}/code-scanning/alerts",
-  "GET /orgs/{org}/code-security/configurations",
-  "GET /orgs/{org}/code-security/configurations/{configuration_id}/repositories",
-  "GET /orgs/{org}/codespaces",
-  "GET /orgs/{org}/codespaces/secrets",
-  "GET /orgs/{org}/codespaces/secrets/{secret_name}/repositories",
-  "GET /orgs/{org}/copilot/billing/seats",
-  "GET /orgs/{org}/copilot/metrics",
-  "GET /orgs/{org}/dependabot/alerts",
-  "GET /orgs/{org}/dependabot/secrets",
-  "GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories",
-  "GET /orgs/{org}/events",
-  "GET /orgs/{org}/failed_invitations",
-  "GET /orgs/{org}/hooks",
-  "GET /orgs/{org}/hooks/{hook_id}/deliveries",
-  "GET /orgs/{org}/insights/api/route-stats/{actor_type}/{actor_id}",
-  "GET /orgs/{org}/insights/api/subject-stats",
-  "GET /orgs/{org}/insights/api/user-stats/{user_id}",
-  "GET /orgs/{org}/installations",
-  "GET /orgs/{org}/invitations",
-  "GET /orgs/{org}/invitations/{invitation_id}/teams",
-  "GET /orgs/{org}/issues",
-  "GET /orgs/{org}/members",
-  "GET /orgs/{org}/members/{username}/codespaces",
-  "GET /orgs/{org}/migrations",
-  "GET /orgs/{org}/migrations/{migration_id}/repositories",
-  "GET /orgs/{org}/organization-roles/{role_id}/teams",
-  "GET /orgs/{org}/organization-roles/{role_id}/users",
-  "GET /orgs/{org}/outside_collaborators",
-  "GET /orgs/{org}/packages",
-  "GET /orgs/{org}/packages/{package_type}/{package_name}/versions",
-  "GET /orgs/{org}/personal-access-token-requests",
-  "GET /orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories",
-  "GET /orgs/{org}/personal-access-tokens",
-  "GET /orgs/{org}/personal-access-tokens/{pat_id}/repositories",
-  "GET /orgs/{org}/private-registries",
-  "GET /orgs/{org}/projects",
-  "GET /orgs/{org}/projectsV2",
-  "GET /orgs/{org}/projectsV2/{project_number}/fields",
-  "GET /orgs/{org}/projectsV2/{project_number}/items",
-  "GET /orgs/{org}/properties/values",
-  "GET /orgs/{org}/public_members",
-  "GET /orgs/{org}/repos",
-  "GET /orgs/{org}/rulesets",
-  "GET /orgs/{org}/rulesets/rule-suites",
-  "GET /orgs/{org}/rulesets/{ruleset_id}/history",
-  "GET /orgs/{org}/secret-scanning/alerts",
-  "GET /orgs/{org}/security-advisories",
-  "GET /orgs/{org}/settings/immutable-releases/repositories",
-  "GET /orgs/{org}/settings/network-configurations",
-  "GET /orgs/{org}/team/{team_slug}/copilot/metrics",
-  "GET /orgs/{org}/teams",
-  "GET /orgs/{org}/teams/{team_slug}/discussions",
-  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments",
-  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions",
-  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions",
-  "GET /orgs/{org}/teams/{team_slug}/invitations",
-  "GET /orgs/{org}/teams/{team_slug}/members",
-  "GET /orgs/{org}/teams/{team_slug}/projects",
-  "GET /orgs/{org}/teams/{team_slug}/repos",
-  "GET /orgs/{org}/teams/{team_slug}/teams",
-  "GET /projects/{project_id}/collaborators",
-  "GET /repos/{owner}/{repo}/actions/artifacts",
-  "GET /repos/{owner}/{repo}/actions/caches",
-  "GET /repos/{owner}/{repo}/actions/organization-secrets",
-  "GET /repos/{owner}/{repo}/actions/organization-variables",
-  "GET /repos/{owner}/{repo}/actions/runners",
-  "GET /repos/{owner}/{repo}/actions/runs",
-  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts",
-  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs",
-  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
-  "GET /repos/{owner}/{repo}/actions/secrets",
-  "GET /repos/{owner}/{repo}/actions/variables",
-  "GET /repos/{owner}/{repo}/actions/workflows",
-  "GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs",
-  "GET /repos/{owner}/{repo}/activity",
-  "GET /repos/{owner}/{repo}/assignees",
-  "GET /repos/{owner}/{repo}/attestations/{subject_digest}",
-  "GET /repos/{owner}/{repo}/branches",
-  "GET /repos/{owner}/{repo}/check-runs/{check_run_id}/annotations",
-  "GET /repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs",
-  "GET /repos/{owner}/{repo}/code-scanning/alerts",
-  "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances",
-  "GET /repos/{owner}/{repo}/code-scanning/analyses",
-  "GET /repos/{owner}/{repo}/codespaces",
-  "GET /repos/{owner}/{repo}/codespaces/devcontainers",
-  "GET /repos/{owner}/{repo}/codespaces/secrets",
-  "GET /repos/{owner}/{repo}/collaborators",
-  "GET /repos/{owner}/{repo}/comments",
-  "GET /repos/{owner}/{repo}/comments/{comment_id}/reactions",
-  "GET /repos/{owner}/{repo}/commits",
-  "GET /repos/{owner}/{repo}/commits/{commit_sha}/comments",
-  "GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls",
-  "GET /repos/{owner}/{repo}/commits/{ref}/check-runs",
-  "GET /repos/{owner}/{repo}/commits/{ref}/check-suites",
-  "GET /repos/{owner}/{repo}/commits/{ref}/status",
-  "GET /repos/{owner}/{repo}/commits/{ref}/statuses",
-  "GET /repos/{owner}/{repo}/compare/{basehead}",
-  "GET /repos/{owner}/{repo}/compare/{base}...{head}",
-  "GET /repos/{owner}/{repo}/contributors",
-  "GET /repos/{owner}/{repo}/dependabot/alerts",
-  "GET /repos/{owner}/{repo}/dependabot/secrets",
-  "GET /repos/{owner}/{repo}/deployments",
-  "GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses",
-  "GET /repos/{owner}/{repo}/environments",
-  "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies",
-  "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps",
-  "GET /repos/{owner}/{repo}/environments/{environment_name}/secrets",
-  "GET /repos/{owner}/{repo}/environments/{environment_name}/variables",
-  "GET /repos/{owner}/{repo}/events",
-  "GET /repos/{owner}/{repo}/forks",
-  "GET /repos/{owner}/{repo}/hooks",
-  "GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries",
-  "GET /repos/{owner}/{repo}/invitations",
-  "GET /repos/{owner}/{repo}/issues",
-  "GET /repos/{owner}/{repo}/issues/comments",
-  "GET /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions",
-  "GET /repos/{owner}/{repo}/issues/events",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/comments",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/events",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/labels",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/reactions",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
-  "GET /repos/{owner}/{repo}/issues/{issue_number}/timeline",
-  "GET /repos/{owner}/{repo}/keys",
-  "GET /repos/{owner}/{repo}/labels",
-  "GET /repos/{owner}/{repo}/milestones",
-  "GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels",
-  "GET /repos/{owner}/{repo}/notifications",
-  "GET /repos/{owner}/{repo}/pages/builds",
-  "GET /repos/{owner}/{repo}/projects",
-  "GET /repos/{owner}/{repo}/pulls",
-  "GET /repos/{owner}/{repo}/pulls/comments",
-  "GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions",
-  "GET /repos/{owner}/{repo}/pulls/{pull_number}/comments",
-  "GET /repos/{owner}/{repo}/pulls/{pull_number}/commits",
-  "GET /repos/{owner}/{repo}/pulls/{pull_number}/files",
-  "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews",
-  "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments",
-  "GET /repos/{owner}/{repo}/releases",
-  "GET /repos/{owner}/{repo}/releases/{release_id}/assets",
-  "GET /repos/{owner}/{repo}/releases/{release_id}/reactions",
-  "GET /repos/{owner}/{repo}/rules/branches/{branch}",
-  "GET /repos/{owner}/{repo}/rulesets",
-  "GET /repos/{owner}/{repo}/rulesets/rule-suites",
-  "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history",
-  "GET /repos/{owner}/{repo}/secret-scanning/alerts",
-  "GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations",
-  "GET /repos/{owner}/{repo}/security-advisories",
-  "GET /repos/{owner}/{repo}/stargazers",
-  "GET /repos/{owner}/{repo}/subscribers",
-  "GET /repos/{owner}/{repo}/tags",
-  "GET /repos/{owner}/{repo}/teams",
-  "GET /repos/{owner}/{repo}/topics",
-  "GET /repositories",
-  "GET /search/code",
-  "GET /search/commits",
-  "GET /search/issues",
-  "GET /search/labels",
-  "GET /search/repositories",
-  "GET /search/topics",
-  "GET /search/users",
-  "GET /teams/{team_id}/discussions",
-  "GET /teams/{team_id}/discussions/{discussion_number}/comments",
-  "GET /teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}/reactions",
-  "GET /teams/{team_id}/discussions/{discussion_number}/reactions",
-  "GET /teams/{team_id}/invitations",
-  "GET /teams/{team_id}/members",
-  "GET /teams/{team_id}/projects",
-  "GET /teams/{team_id}/repos",
-  "GET /teams/{team_id}/teams",
-  "GET /user/blocks",
-  "GET /user/codespaces",
-  "GET /user/codespaces/secrets",
-  "GET /user/emails",
-  "GET /user/followers",
-  "GET /user/following",
-  "GET /user/gpg_keys",
-  "GET /user/installations",
-  "GET /user/installations/{installation_id}/repositories",
-  "GET /user/issues",
-  "GET /user/keys",
-  "GET /user/marketplace_purchases",
-  "GET /user/marketplace_purchases/stubbed",
-  "GET /user/memberships/orgs",
-  "GET /user/migrations",
-  "GET /user/migrations/{migration_id}/repositories",
-  "GET /user/orgs",
-  "GET /user/packages",
-  "GET /user/packages/{package_type}/{package_name}/versions",
-  "GET /user/public_emails",
-  "GET /user/repos",
-  "GET /user/repository_invitations",
-  "GET /user/social_accounts",
-  "GET /user/ssh_signing_keys",
-  "GET /user/starred",
-  "GET /user/subscriptions",
-  "GET /user/teams",
-  "GET /users",
-  "GET /users/{username}/attestations/{subject_digest}",
-  "GET /users/{username}/events",
-  "GET /users/{username}/events/orgs/{org}",
-  "GET /users/{username}/events/public",
-  "GET /users/{username}/followers",
-  "GET /users/{username}/following",
-  "GET /users/{username}/gists",
-  "GET /users/{username}/gpg_keys",
-  "GET /users/{username}/keys",
-  "GET /users/{username}/orgs",
-  "GET /users/{username}/packages",
-  "GET /users/{username}/projects",
-  "GET /users/{username}/projectsV2",
-  "GET /users/{username}/projectsV2/{project_number}/fields",
-  "GET /users/{username}/projectsV2/{project_number}/items",
-  "GET /users/{username}/received_events",
-  "GET /users/{username}/received_events/public",
-  "GET /users/{username}/repos",
-  "GET /users/{username}/social_accounts",
-  "GET /users/{username}/ssh_signing_keys",
-  "GET /users/{username}/starred",
-  "GET /users/{username}/subscriptions"
-];
-
-// pkg/dist-src/paginating-endpoints.js
-function isPaginatingEndpoint(arg) {
-  if (typeof arg === "string") {
-    return paginatingEndpoints.includes(arg);
-  } else {
-    return false;
-  }
-}
-
-// pkg/dist-src/index.js
-function paginateRest(octokit) {
-  return {
-    paginate: Object.assign(paginate.bind(null, octokit), {
-      iterator: iterator.bind(null, octokit)
-    })
-  };
-}
-paginateRest.VERSION = VERSION;
-
-
-
-/***/ }),
-
-/***/ 2625:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
-
-"use strict";
-// ESM COMPAT FLAG
-__nccwpck_require__.r(__webpack_exports__);
-
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  "legacyRestEndpointMethods": () => (/* binding */ legacyRestEndpointMethods),
-  "restEndpointMethods": () => (/* binding */ restEndpointMethods)
-});
-
 ;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/version.js
-const VERSION = "17.0.0";
+const dist_src_version_VERSION = "17.0.0";
 
 //# sourceMappingURL=version.js.map
 
@@ -36571,7 +35107,7 @@ function restEndpointMethods(octokit) {
     rest: api
   };
 }
-restEndpointMethods.VERSION = VERSION;
+restEndpointMethods.VERSION = dist_src_version_VERSION;
 function legacyRestEndpointMethods(octokit) {
   const api = endpointsToMethods(octokit);
   return {
@@ -36579,94 +35115,1183 @@ function legacyRestEndpointMethods(octokit) {
     rest: api
   };
 }
-legacyRestEndpointMethods.VERSION = VERSION;
+legacyRestEndpointMethods.VERSION = dist_src_version_VERSION;
 
 //# sourceMappingURL=index.js.map
 
+;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-paginate-rest/dist-bundle/index.js
+// pkg/dist-src/version.js
+var plugin_paginate_rest_dist_bundle_VERSION = "0.0.0-development";
 
-/***/ })
+// pkg/dist-src/normalize-paginated-list-response.js
+function normalizePaginatedListResponse(response) {
+  if (!response.data) {
+    return {
+      ...response,
+      data: []
+    };
+  }
+  const responseNeedsNormalization = ("total_count" in response.data || "total_commits" in response.data) && !("url" in response.data);
+  if (!responseNeedsNormalization) return response;
+  const incompleteResults = response.data.incomplete_results;
+  const repositorySelection = response.data.repository_selection;
+  const totalCount = response.data.total_count;
+  const totalCommits = response.data.total_commits;
+  delete response.data.incomplete_results;
+  delete response.data.repository_selection;
+  delete response.data.total_count;
+  delete response.data.total_commits;
+  const namespaceKey = Object.keys(response.data)[0];
+  const data = response.data[namespaceKey];
+  response.data = data;
+  if (typeof incompleteResults !== "undefined") {
+    response.data.incomplete_results = incompleteResults;
+  }
+  if (typeof repositorySelection !== "undefined") {
+    response.data.repository_selection = repositorySelection;
+  }
+  response.data.total_count = totalCount;
+  response.data.total_commits = totalCommits;
+  return response;
+}
 
-/******/ 	});
-/************************************************************************/
-/******/ 	// The module cache
-/******/ 	var __webpack_module_cache__ = {};
-/******/ 	
-/******/ 	// The require function
-/******/ 	function __nccwpck_require__(moduleId) {
-/******/ 		// Check if module is in cache
-/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
-/******/ 		if (cachedModule !== undefined) {
-/******/ 			return cachedModule.exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = __webpack_module_cache__[moduleId] = {
-/******/ 			// no module.id needed
-/******/ 			// no module.loaded needed
-/******/ 			exports: {}
-/******/ 		};
-/******/ 	
-/******/ 		// Execute the module function
-/******/ 		var threw = true;
-/******/ 		try {
-/******/ 			__webpack_modules__[moduleId].call(module.exports, module, module.exports, __nccwpck_require__);
-/******/ 			threw = false;
-/******/ 		} finally {
-/******/ 			if(threw) delete __webpack_module_cache__[moduleId];
-/******/ 		}
-/******/ 	
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__nccwpck_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__nccwpck_require__.o(definition, key) && !__nccwpck_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
-/******/ 			}
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__nccwpck_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/compat */
-/******/ 	
-/******/ 	if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = __dirname + "/";
-/******/ 	
-/************************************************************************/
-var __webpack_exports__ = {};
-// This entry need to be wrapped in an IIFE because it need to be in strict mode.
-(() => {
-"use strict";
-var exports = __webpack_exports__;
+// pkg/dist-src/iterator.js
+function iterator(octokit, route, parameters) {
+  const options = typeof route === "function" ? route.endpoint(parameters) : octokit.request.endpoint(route, parameters);
+  const requestMethod = typeof route === "function" ? route : octokit.request;
+  const method = options.method;
+  const headers = options.headers;
+  let url = options.url;
+  return {
+    [Symbol.asyncIterator]: () => ({
+      async next() {
+        if (!url) return { done: true };
+        try {
+          const response = await requestMethod({ method, url, headers });
+          const normalizedResponse = normalizePaginatedListResponse(response);
+          url = ((normalizedResponse.headers.link || "").match(
+            /<([^<>]+)>;\s*rel="next"/
+          ) || [])[1];
+          if (!url && "total_commits" in normalizedResponse.data) {
+            const parsedUrl = new URL(normalizedResponse.url);
+            const params = parsedUrl.searchParams;
+            const page = parseInt(params.get("page") || "1", 10);
+            const per_page = parseInt(params.get("per_page") || "250", 10);
+            if (page * per_page < normalizedResponse.data.total_commits) {
+              params.set("page", String(page + 1));
+              url = parsedUrl.toString();
+            }
+          }
+          return { value: normalizedResponse };
+        } catch (error) {
+          if (error.status !== 409) throw error;
+          url = "";
+          return {
+            value: {
+              status: 200,
+              headers: {},
+              data: []
+            }
+          };
+        }
+      }
+    })
+  };
+}
 
-Object.defineProperty(exports, "__esModule", ({ value: true }));
+// pkg/dist-src/paginate.js
+function paginate(octokit, route, parameters, mapFn) {
+  if (typeof parameters === "function") {
+    mapFn = parameters;
+    parameters = void 0;
+  }
+  return gather(
+    octokit,
+    [],
+    iterator(octokit, route, parameters)[Symbol.asyncIterator](),
+    mapFn
+  );
+}
+function gather(octokit, results, iterator2, mapFn) {
+  return iterator2.next().then((result) => {
+    if (result.done) {
+      return results;
+    }
+    let earlyExit = false;
+    function done() {
+      earlyExit = true;
+    }
+    results = results.concat(
+      mapFn ? mapFn(result.value, done) : result.value.data
+    );
+    if (earlyExit) {
+      return results;
+    }
+    return gather(octokit, results, iterator2, mapFn);
+  });
+}
+
+// pkg/dist-src/compose-paginate.js
+var composePaginateRest = Object.assign(paginate, {
+  iterator
+});
+
+// pkg/dist-src/generated/paginating-endpoints.js
+var paginatingEndpoints = (/* unused pure expression or super */ null && ([
+  "GET /advisories",
+  "GET /app/hook/deliveries",
+  "GET /app/installation-requests",
+  "GET /app/installations",
+  "GET /assignments/{assignment_id}/accepted_assignments",
+  "GET /classrooms",
+  "GET /classrooms/{classroom_id}/assignments",
+  "GET /enterprises/{enterprise}/code-security/configurations",
+  "GET /enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories",
+  "GET /enterprises/{enterprise}/dependabot/alerts",
+  "GET /enterprises/{enterprise}/teams",
+  "GET /enterprises/{enterprise}/teams/{enterprise-team}/memberships",
+  "GET /enterprises/{enterprise}/teams/{enterprise-team}/organizations",
+  "GET /events",
+  "GET /gists",
+  "GET /gists/public",
+  "GET /gists/starred",
+  "GET /gists/{gist_id}/comments",
+  "GET /gists/{gist_id}/commits",
+  "GET /gists/{gist_id}/forks",
+  "GET /installation/repositories",
+  "GET /issues",
+  "GET /licenses",
+  "GET /marketplace_listing/plans",
+  "GET /marketplace_listing/plans/{plan_id}/accounts",
+  "GET /marketplace_listing/stubbed/plans",
+  "GET /marketplace_listing/stubbed/plans/{plan_id}/accounts",
+  "GET /networks/{owner}/{repo}/events",
+  "GET /notifications",
+  "GET /organizations",
+  "GET /organizations/{org}/dependabot/repository-access",
+  "GET /orgs/{org}/actions/cache/usage-by-repository",
+  "GET /orgs/{org}/actions/hosted-runners",
+  "GET /orgs/{org}/actions/permissions/repositories",
+  "GET /orgs/{org}/actions/permissions/self-hosted-runners/repositories",
+  "GET /orgs/{org}/actions/runner-groups",
+  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners",
+  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories",
+  "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners",
+  "GET /orgs/{org}/actions/runners",
+  "GET /orgs/{org}/actions/secrets",
+  "GET /orgs/{org}/actions/secrets/{secret_name}/repositories",
+  "GET /orgs/{org}/actions/variables",
+  "GET /orgs/{org}/actions/variables/{name}/repositories",
+  "GET /orgs/{org}/attestations/repositories",
+  "GET /orgs/{org}/attestations/{subject_digest}",
+  "GET /orgs/{org}/blocks",
+  "GET /orgs/{org}/campaigns",
+  "GET /orgs/{org}/code-scanning/alerts",
+  "GET /orgs/{org}/code-security/configurations",
+  "GET /orgs/{org}/code-security/configurations/{configuration_id}/repositories",
+  "GET /orgs/{org}/codespaces",
+  "GET /orgs/{org}/codespaces/secrets",
+  "GET /orgs/{org}/codespaces/secrets/{secret_name}/repositories",
+  "GET /orgs/{org}/copilot/billing/seats",
+  "GET /orgs/{org}/copilot/metrics",
+  "GET /orgs/{org}/dependabot/alerts",
+  "GET /orgs/{org}/dependabot/secrets",
+  "GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories",
+  "GET /orgs/{org}/events",
+  "GET /orgs/{org}/failed_invitations",
+  "GET /orgs/{org}/hooks",
+  "GET /orgs/{org}/hooks/{hook_id}/deliveries",
+  "GET /orgs/{org}/insights/api/route-stats/{actor_type}/{actor_id}",
+  "GET /orgs/{org}/insights/api/subject-stats",
+  "GET /orgs/{org}/insights/api/user-stats/{user_id}",
+  "GET /orgs/{org}/installations",
+  "GET /orgs/{org}/invitations",
+  "GET /orgs/{org}/invitations/{invitation_id}/teams",
+  "GET /orgs/{org}/issues",
+  "GET /orgs/{org}/members",
+  "GET /orgs/{org}/members/{username}/codespaces",
+  "GET /orgs/{org}/migrations",
+  "GET /orgs/{org}/migrations/{migration_id}/repositories",
+  "GET /orgs/{org}/organization-roles/{role_id}/teams",
+  "GET /orgs/{org}/organization-roles/{role_id}/users",
+  "GET /orgs/{org}/outside_collaborators",
+  "GET /orgs/{org}/packages",
+  "GET /orgs/{org}/packages/{package_type}/{package_name}/versions",
+  "GET /orgs/{org}/personal-access-token-requests",
+  "GET /orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories",
+  "GET /orgs/{org}/personal-access-tokens",
+  "GET /orgs/{org}/personal-access-tokens/{pat_id}/repositories",
+  "GET /orgs/{org}/private-registries",
+  "GET /orgs/{org}/projects",
+  "GET /orgs/{org}/projectsV2",
+  "GET /orgs/{org}/projectsV2/{project_number}/fields",
+  "GET /orgs/{org}/projectsV2/{project_number}/items",
+  "GET /orgs/{org}/properties/values",
+  "GET /orgs/{org}/public_members",
+  "GET /orgs/{org}/repos",
+  "GET /orgs/{org}/rulesets",
+  "GET /orgs/{org}/rulesets/rule-suites",
+  "GET /orgs/{org}/rulesets/{ruleset_id}/history",
+  "GET /orgs/{org}/secret-scanning/alerts",
+  "GET /orgs/{org}/security-advisories",
+  "GET /orgs/{org}/settings/immutable-releases/repositories",
+  "GET /orgs/{org}/settings/network-configurations",
+  "GET /orgs/{org}/team/{team_slug}/copilot/metrics",
+  "GET /orgs/{org}/teams",
+  "GET /orgs/{org}/teams/{team_slug}/discussions",
+  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments",
+  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions",
+  "GET /orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions",
+  "GET /orgs/{org}/teams/{team_slug}/invitations",
+  "GET /orgs/{org}/teams/{team_slug}/members",
+  "GET /orgs/{org}/teams/{team_slug}/projects",
+  "GET /orgs/{org}/teams/{team_slug}/repos",
+  "GET /orgs/{org}/teams/{team_slug}/teams",
+  "GET /projects/{project_id}/collaborators",
+  "GET /repos/{owner}/{repo}/actions/artifacts",
+  "GET /repos/{owner}/{repo}/actions/caches",
+  "GET /repos/{owner}/{repo}/actions/organization-secrets",
+  "GET /repos/{owner}/{repo}/actions/organization-variables",
+  "GET /repos/{owner}/{repo}/actions/runners",
+  "GET /repos/{owner}/{repo}/actions/runs",
+  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts",
+  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs",
+  "GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
+  "GET /repos/{owner}/{repo}/actions/secrets",
+  "GET /repos/{owner}/{repo}/actions/variables",
+  "GET /repos/{owner}/{repo}/actions/workflows",
+  "GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs",
+  "GET /repos/{owner}/{repo}/activity",
+  "GET /repos/{owner}/{repo}/assignees",
+  "GET /repos/{owner}/{repo}/attestations/{subject_digest}",
+  "GET /repos/{owner}/{repo}/branches",
+  "GET /repos/{owner}/{repo}/check-runs/{check_run_id}/annotations",
+  "GET /repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs",
+  "GET /repos/{owner}/{repo}/code-scanning/alerts",
+  "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances",
+  "GET /repos/{owner}/{repo}/code-scanning/analyses",
+  "GET /repos/{owner}/{repo}/codespaces",
+  "GET /repos/{owner}/{repo}/codespaces/devcontainers",
+  "GET /repos/{owner}/{repo}/codespaces/secrets",
+  "GET /repos/{owner}/{repo}/collaborators",
+  "GET /repos/{owner}/{repo}/comments",
+  "GET /repos/{owner}/{repo}/comments/{comment_id}/reactions",
+  "GET /repos/{owner}/{repo}/commits",
+  "GET /repos/{owner}/{repo}/commits/{commit_sha}/comments",
+  "GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls",
+  "GET /repos/{owner}/{repo}/commits/{ref}/check-runs",
+  "GET /repos/{owner}/{repo}/commits/{ref}/check-suites",
+  "GET /repos/{owner}/{repo}/commits/{ref}/status",
+  "GET /repos/{owner}/{repo}/commits/{ref}/statuses",
+  "GET /repos/{owner}/{repo}/compare/{basehead}",
+  "GET /repos/{owner}/{repo}/compare/{base}...{head}",
+  "GET /repos/{owner}/{repo}/contributors",
+  "GET /repos/{owner}/{repo}/dependabot/alerts",
+  "GET /repos/{owner}/{repo}/dependabot/secrets",
+  "GET /repos/{owner}/{repo}/deployments",
+  "GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses",
+  "GET /repos/{owner}/{repo}/environments",
+  "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies",
+  "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps",
+  "GET /repos/{owner}/{repo}/environments/{environment_name}/secrets",
+  "GET /repos/{owner}/{repo}/environments/{environment_name}/variables",
+  "GET /repos/{owner}/{repo}/events",
+  "GET /repos/{owner}/{repo}/forks",
+  "GET /repos/{owner}/{repo}/hooks",
+  "GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries",
+  "GET /repos/{owner}/{repo}/invitations",
+  "GET /repos/{owner}/{repo}/issues",
+  "GET /repos/{owner}/{repo}/issues/comments",
+  "GET /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions",
+  "GET /repos/{owner}/{repo}/issues/events",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/comments",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/events",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/labels",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/reactions",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
+  "GET /repos/{owner}/{repo}/issues/{issue_number}/timeline",
+  "GET /repos/{owner}/{repo}/keys",
+  "GET /repos/{owner}/{repo}/labels",
+  "GET /repos/{owner}/{repo}/milestones",
+  "GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels",
+  "GET /repos/{owner}/{repo}/notifications",
+  "GET /repos/{owner}/{repo}/pages/builds",
+  "GET /repos/{owner}/{repo}/projects",
+  "GET /repos/{owner}/{repo}/pulls",
+  "GET /repos/{owner}/{repo}/pulls/comments",
+  "GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions",
+  "GET /repos/{owner}/{repo}/pulls/{pull_number}/comments",
+  "GET /repos/{owner}/{repo}/pulls/{pull_number}/commits",
+  "GET /repos/{owner}/{repo}/pulls/{pull_number}/files",
+  "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews",
+  "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments",
+  "GET /repos/{owner}/{repo}/releases",
+  "GET /repos/{owner}/{repo}/releases/{release_id}/assets",
+  "GET /repos/{owner}/{repo}/releases/{release_id}/reactions",
+  "GET /repos/{owner}/{repo}/rules/branches/{branch}",
+  "GET /repos/{owner}/{repo}/rulesets",
+  "GET /repos/{owner}/{repo}/rulesets/rule-suites",
+  "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history",
+  "GET /repos/{owner}/{repo}/secret-scanning/alerts",
+  "GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations",
+  "GET /repos/{owner}/{repo}/security-advisories",
+  "GET /repos/{owner}/{repo}/stargazers",
+  "GET /repos/{owner}/{repo}/subscribers",
+  "GET /repos/{owner}/{repo}/tags",
+  "GET /repos/{owner}/{repo}/teams",
+  "GET /repos/{owner}/{repo}/topics",
+  "GET /repositories",
+  "GET /search/code",
+  "GET /search/commits",
+  "GET /search/issues",
+  "GET /search/labels",
+  "GET /search/repositories",
+  "GET /search/topics",
+  "GET /search/users",
+  "GET /teams/{team_id}/discussions",
+  "GET /teams/{team_id}/discussions/{discussion_number}/comments",
+  "GET /teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}/reactions",
+  "GET /teams/{team_id}/discussions/{discussion_number}/reactions",
+  "GET /teams/{team_id}/invitations",
+  "GET /teams/{team_id}/members",
+  "GET /teams/{team_id}/projects",
+  "GET /teams/{team_id}/repos",
+  "GET /teams/{team_id}/teams",
+  "GET /user/blocks",
+  "GET /user/codespaces",
+  "GET /user/codespaces/secrets",
+  "GET /user/emails",
+  "GET /user/followers",
+  "GET /user/following",
+  "GET /user/gpg_keys",
+  "GET /user/installations",
+  "GET /user/installations/{installation_id}/repositories",
+  "GET /user/issues",
+  "GET /user/keys",
+  "GET /user/marketplace_purchases",
+  "GET /user/marketplace_purchases/stubbed",
+  "GET /user/memberships/orgs",
+  "GET /user/migrations",
+  "GET /user/migrations/{migration_id}/repositories",
+  "GET /user/orgs",
+  "GET /user/packages",
+  "GET /user/packages/{package_type}/{package_name}/versions",
+  "GET /user/public_emails",
+  "GET /user/repos",
+  "GET /user/repository_invitations",
+  "GET /user/social_accounts",
+  "GET /user/ssh_signing_keys",
+  "GET /user/starred",
+  "GET /user/subscriptions",
+  "GET /user/teams",
+  "GET /users",
+  "GET /users/{username}/attestations/{subject_digest}",
+  "GET /users/{username}/events",
+  "GET /users/{username}/events/orgs/{org}",
+  "GET /users/{username}/events/public",
+  "GET /users/{username}/followers",
+  "GET /users/{username}/following",
+  "GET /users/{username}/gists",
+  "GET /users/{username}/gpg_keys",
+  "GET /users/{username}/keys",
+  "GET /users/{username}/orgs",
+  "GET /users/{username}/packages",
+  "GET /users/{username}/projects",
+  "GET /users/{username}/projectsV2",
+  "GET /users/{username}/projectsV2/{project_number}/fields",
+  "GET /users/{username}/projectsV2/{project_number}/items",
+  "GET /users/{username}/received_events",
+  "GET /users/{username}/received_events/public",
+  "GET /users/{username}/repos",
+  "GET /users/{username}/social_accounts",
+  "GET /users/{username}/ssh_signing_keys",
+  "GET /users/{username}/starred",
+  "GET /users/{username}/subscriptions"
+]));
+
+// pkg/dist-src/paginating-endpoints.js
+function isPaginatingEndpoint(arg) {
+  if (typeof arg === "string") {
+    return paginatingEndpoints.includes(arg);
+  } else {
+    return false;
+  }
+}
+
+// pkg/dist-src/index.js
+function paginateRest(octokit) {
+  return {
+    paginate: Object.assign(paginate.bind(null, octokit), {
+      iterator: iterator.bind(null, octokit)
+    })
+  };
+}
+paginateRest.VERSION = plugin_paginate_rest_dist_bundle_VERSION;
+
+
+;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/utils.js
+
+
+// octokit + plugins
+
+
+
+const context = new Context();
+const baseUrl = getApiBaseUrl();
+const defaults = {
+    baseUrl,
+    request: {
+        agent: getProxyAgent(baseUrl),
+        fetch: getProxyFetch(baseUrl)
+    }
+};
+const utils_GitHub = Octokit.plugin(restEndpointMethods, paginateRest).defaults(defaults);
+
+/**
+ * Convience function to correctly format Octokit Options to pass into the constructor.
+ *
+ * @param     token    the repo PAT or GITHUB_TOKEN
+ * @param     options  other options to set
+ */
+function utils_getOctokitOptions(token, options) {
+    const opts = Object.assign({}, options || {}); // Shallow clone - don't mutate the object provided by the caller
+    // Auth
+    const auth = Utils.getAuthString(token, opts);
+    if (auth) {
+        opts.auth = auth;
+    }
+    // Orchestration ID
+    const userAgent = Utils.getUserAgentWithOrchestrationId(opts.userAgent);
+    if (userAgent) {
+        opts.userAgent = userAgent;
+    }
+    return opts;
+}
+//# sourceMappingURL=utils.js.map
+;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/github.js
+
+
+const github_context = new Context();
+/**
+ * Returns a hydrated octokit ready to use for GitHub Actions
+ *
+ * @param     token    the repo PAT or GITHUB_TOKEN
+ * @param     options  other options to set
+ */
+function getOctokit(token, options, ...additionalPlugins) {
+    const GitHubWithPlugins = GitHub.plugin(...additionalPlugins);
+    return new GitHubWithPlugins(getOctokitOptions(token, options));
+}
+//# sourceMappingURL=github.js.map
+// EXTERNAL MODULE: ./node_modules/@actions/exec/lib/exec.js
+var exec = __nccwpck_require__(1514);
+;// CONCATENATED MODULE: external "node:fs"
+const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs");
+;// CONCATENATED MODULE: external "node:path"
+const external_node_path_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:path");
+;// CONCATENATED MODULE: ./src/lfs.ts
+/**
+ * Pure helpers for the `lfs-mode` input. Kept in a dedicated module so the
+ * jest tests can import them without pulling in `@actions/github` and its
+ * ESM-only `@octokit/*` transitive deps.
+ */
+const lfsModes = ['default', 'ref', 'recent', 'skip-cache'];
+const lfsMirrorModes = (/* unused pure expression or super */ null && (['default', 'ref', 'recent']));
+function usesMirrorLFSCache(mode) {
+    return mode !== 'skip-cache';
+}
+/**
+ * Parse an `lfs-mode` action input.
+ *
+ * Returns the matching LFSMode or `undefined` if the input is not a recognised
+ * mode. Matching is case-insensitive. The empty string is treated as missing
+ * input and returns the default mode.
+ */
+function parseLFSMode(input) {
+    const normalized = (input || 'default').toLowerCase();
+    if (lfsModes.includes(normalized)) {
+        return normalized;
+    }
+    return undefined;
+}
+/**
+ * Build the `git lfs fetch` arg list to run against the cached mirror for a
+ * given LFS mode.
+ *
+ * - `default`: `git lfs fetch origin` (fetches LFS for every ref the preceding
+ *   `git fetch` updated; cheap on warm caches, expensive on cold caches).
+ * - `ref`: `git lfs fetch origin <mirrorRef>` (scoped to the requested ref).
+ * - `recent`: `git lfs fetch --recent origin` (bounded by `lfs.fetchrecent*`
+ *   git config; warms recent activity without unbounded cost).
+ */
+function buildMirrorLFSArgs(mirrorDir, lfsMode, mirrorRef) {
+    const base = ['--git-dir', mirrorDir, 'lfs', 'fetch'];
+    switch (lfsMode) {
+        case 'ref':
+            return [...base, 'origin', mirrorRef];
+        case 'recent':
+            return [...base, '--recent', 'origin'];
+        case 'default':
+            return [...base, 'origin'];
+    }
+}
+
+;// CONCATENATED MODULE: ./src/main.ts
+
+
+
+
+
+
+const version = 'v2';
+async function main() {
+    try {
+        const config = parseInputConfig();
+        const gitMirrorPath = process.env.NSC_GIT_MIRROR;
+        core.debug(`Git mirror path ${gitMirrorPath}`);
+        if (!gitMirrorPath || !external_node_fs_namespaceObject.existsSync(gitMirrorPath)) {
+            let hint = `Please update your \x1b[1mruns-on\x1b[0m labels. E.g.:
+      
+  \x1b[32mruns-on\x1b[34m:\x1b[0m
+    - \x1b[34mnscloud-ubuntu-22.04-amd64-8x16-\x1b[1mwith-cache\x1b[0m
+    - \x1b[34m\x1b[1mnscloud-git-mirror-5gb\x1b[0m`;
+            if (process.env.NSC_RUNNER_PROFILE_INFO) {
+                hint = 'Please enable \x1b[1mGit repository checkouts\x1b[0m in your runner profile cache settings.';
+            }
+            throw new Error(`nscloud-checkout-action requires Git caching to be enabled.
+
+${hint}
+
+See also https://namespace.so/docs/solutions/github-actions/caching#git-checkouts`);
+        }
+        const workspacePath = process.env.GITHUB_WORKSPACE;
+        core.debug(`Workspace path ${workspacePath}`);
+        if (!workspacePath || !external_node_fs_namespaceObject.existsSync(workspacePath)) {
+            throw new Error(`GitHub Runner workspace is not set GITHUB_WORKSPACE = ${workspacePath}.`);
+        }
+        core.startGroup('Set up Git configuration');
+        // Set authentication
+        await configGitAuth(config.token, { global: true });
+        core.endGroup();
+        core.startGroup('Update checkout cache');
+        const mirrorRoot = external_node_path_namespaceObject.join(gitMirrorPath, version);
+        core.debug(`Mirror root: ${mirrorRoot}`);
+        try {
+            if (!external_node_fs_namespaceObject.existsSync(mirrorRoot)) {
+                external_node_fs_namespaceObject.mkdirSync(mirrorRoot);
+                external_node_fs_namespaceObject.chmodSync(mirrorRoot, 0o777);
+            }
+            else {
+                // Ensure the version root (e.g. v2/) is writable by all users, so that other uids
+                // can create their own cache subdirectories.
+                await ensureMirrorRootWritable(mirrorRoot);
+            }
+        }
+        catch (error) {
+            core.warning(`Failed to prepare mirror root ${mirrorRoot}: ${error instanceof Error ? error.message : error}`);
+        }
+        // Prepare mirror if it does not exist
+        // Layout depends on version:
+        // v1/ path was introduced with v1 tag because the way we cloned the mirror in v0 was not
+        // compatible with caching submodules, so we had to change the mirror repo directory to force a re-clone.
+        // v2/ path was introduced to fix a bug in the way a shallow mirror repo worked when referenced by a cloned
+        // repo with submodules, in that case caching did not happen, so we restore in v2 the mirror repo as is used to be in v0
+        // and not attempt to cache also recursive submodules.
+        const remoteURL = `https://token@github.com/${config.owner}/${config.repo}.git`;
+        core.debug(`Remote URL: ${remoteURL}`);
+        const mirrorDir = external_node_path_namespaceObject.join(mirrorRoot, mirrorSubdir(config));
+        core.debug(`Mirror dir: ${mirrorDir}`);
+        if (external_node_fs_namespaceObject.existsSync(mirrorDir)) {
+            const result = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--is-bare-repository'], {
+                ignoreReturnCode: true,
+                silent: true
+            });
+            if (result.exitCode !== 0 || result.stdout.trim() !== 'true' || hasMirrorLocks(mirrorDir)) {
+                core.warning(`Removing invalid or locked Git mirror ${mirrorDir}`);
+                external_node_fs_namespaceObject.rmSync(mirrorDir, { recursive: true, force: true });
+            }
+        }
+        if (!external_node_fs_namespaceObject.existsSync(mirrorDir)) {
+            external_node_fs_namespaceObject.mkdirSync(mirrorDir, { recursive: true });
+            if (config.mirrorRefspec.length > 0) {
+                // Narrowed cold clone. A full `git clone --mirror` pulls every ref and
+                // all history; for a large monorepo that can be many GB, which is both
+                // slow on a cold cache and may not fit / persist in the git-mirror
+                // volume (forcing a re-clone every run). When mirror-refspec is set the
+                // caller only wants a handful of refs, so init a bare repo and let the
+                // incremental fetch below populate it with the requested refspec only.
+                await execWithGitEnv('git', ['init', '--bare', mirrorDir], 1);
+                await execWithGitEnv('git', ['--git-dir', mirrorDir, 'remote', 'add', 'origin', remoteURL], 1);
+            }
+            else {
+                await execWithGitEnv('git', ['clone', '--mirror', '--', remoteURL, mirrorDir], config.maxAttempts);
+            }
+        }
+        // Allow fetching a commit by SHA that isn't currently a ref tip in the
+        // mirror (e.g. a PR merge commit that's since been superseded, but is
+        // still reachable from mirrored history). Without this, a local fetch by
+        // SHA from the mirror is rejected and always falls back to origin even
+        // when the mirror already has the object. Set unconditionally (cheap, a
+        // local config write) so mirrors cached from before this change pick it
+        // up too.
+        await execWithGitEnv('git', ['--git-dir', mirrorDir, 'config', 'uploadpack.allowReachableSHA1InWant', 'true'], 1);
+        // Fetch commits for mirror
+        const mirrorFetchArgs = ['-c', 'protocol.version=2', '--git-dir', mirrorDir, 'fetch', '--no-recurse-submodules', '--prune'];
+        if (config.mirrorRefspec.length === 0 || config.mirrorRefspec.some(rs => rs.includes('refs/tags/'))) {
+            mirrorFetchArgs.push('--prune-tags');
+        }
+        mirrorFetchArgs.push('origin');
+        mirrorFetchArgs.push(...config.mirrorRefspec);
+        await execWithGitEnv('git', mirrorFetchArgs, config.maxAttempts);
+        // Resolve references against the mirror
+        const checkoutInfo = await getCheckoutInfo(config.ref, config.commit, config.fetchDepth, mirrorDir, config.mirrorRefspec);
+        if (config.downloadGitLFS && usesMirrorLFSCache(config.lfsMode)) {
+            const mirrorLFSArgs = buildMirrorLFSArgs(mirrorDir, config.lfsMode, checkoutInfo.originalRef);
+            await execWithGitEnv('git', mirrorLFSArgs, config.maxAttempts);
+        }
+        core.endGroup();
+        if (core.isDebug()) {
+            core.startGroup('Mirrored refs');
+            await execWithGitEnv('git', ['--git-dir', mirrorDir, 'show-ref'], 1);
+            core.endGroup();
+        }
+        core.startGroup('Fetch using the cache');
+        // Prepare repo dir
+        let repoDir = workspacePath;
+        if (config.targetPath) {
+            repoDir = external_node_path_namespaceObject.join(workspacePath, config.targetPath);
+        }
+        // Clone the repo.
+        // We don't use git-clone to have full control over the configuration of remote
+        // and what we are fetching from the remote vs the mirror (see NSL-6774, NSL-6725, NSL-6825).
+        await execWithGitEnv('git', ['-c', 'advice.defaultBranchName=false', 'init', repoDir], 1);
+        await execWithGitEnv('git', ['config', '--global', '--add', 'safe.directory', repoDir], 1);
+        const gitRepoFlags = ['--git-dir', `${repoDir}/.git`, '--work-tree', repoDir];
+        await execWithGitEnv('git', [...gitRepoFlags, 'remote', 'add', 'origin', remoteURL], 1);
+        if (config.downloadGitLFS && !config.dissociateMainRepo && usesMirrorLFSCache(config.lfsMode)) {
+            const mirrorLFSStorage = external_node_path_namespaceObject.join(mirrorDir, 'lfs');
+            await execWithGitEnv('git', [...gitRepoFlags, 'config', 'lfs.storage', mirrorLFSStorage], 1);
+        }
+        // Fetch the refs.
+        //
+        // Fast path: when a single exact ref/commit is requested (fetch-depth > 0
+        // always resolves to exactly one target, never a wildcard refspec) and
+        // the mirror already has that commit, skip running `git fetch` at all.
+        // Objects are visible through the alternates below, so we only need to
+        // point the local ref at the resolved SHA (or, for a bare-commit target,
+        // nothing at all — `git checkout <sha>` works directly against the
+        // alternate object store). This is faster than even a local `git fetch`,
+        // which still pays for pack negotiation despite transferring nothing.
+        //
+        // Note this intentionally does not create a `.git/shallow` boundary, so
+        // the resulting checkout has the mirror's full history reachable via the
+        // alternates rather than being a true shallow clone, even though
+        // fetch-depth requested one.
+        //
+        // Falls back to a local fetch from the mirror, and then to origin, when
+        // the mirror doesn't have what we asked for (e.g. a commit that's no
+        // longer reachable from any ref, such as an orphaned commit or a deleted
+        // PR, a ref excluded by a narrowed mirror-refspec, or a wildcard refspec
+        // from a full/deep checkout).
+        const fetchDepthFlags = [];
+        if (config.fetchDepth > 0) {
+            fetchDepthFlags.push('--depth', config.fetchDepth.toString());
+        }
+        // Shallow fetches already omit tags; skip-tags also disables tag-following
+        // on full-history fetches (otherwise tags pointing at fetched commits appear).
+        if (config.fetchDepth > 0 || config.skipTags) {
+            fetchDepthFlags.push('--no-tags');
+        }
+        const filterFlags = config.filter === '' ? [] : ['--filter', config.filter];
+        const referenceEnv = {
+            GIT_ALTERNATE_OBJECT_DIRECTORIES: external_node_path_namespaceObject.join(mirrorDir, 'objects')
+        };
+        let linkedFromMirrorDirectly = false;
+        if (config.fetchDepth > 0) {
+            const soleFetchRef = checkoutInfo.fetchRefs[0];
+            const colonIndex = soleFetchRef.indexOf(':');
+            const target = colonIndex === -1 ? soleFetchRef : soleFetchRef.substring(1, colonIndex);
+            try {
+                const { stdout } = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--verify', `${target}^{commit}`]);
+                const sha = stdout.trim();
+                if (colonIndex !== -1) {
+                    await execWithGitEnv('git', [...gitRepoFlags, 'update-ref', checkoutInfo.pointerRef, sha], 1, { env: referenceEnv });
+                }
+                linkedFromMirrorDirectly = true;
+            }
+            catch (error) {
+                core.debug(`Mirror doesn't have ${target} directly, falling back to fetch: ${error instanceof Error ? error.message : error}`);
+            }
+        }
+        if (!linkedFromMirrorDirectly) {
+            const fetchArgs = [...gitRepoFlags, 'fetch', '-v', '--prune', '--progress', '--no-recurse-submodules', ...fetchDepthFlags, ...filterFlags];
+            try {
+                await execWithGitEnv('git', [...fetchArgs, mirrorDir, ...checkoutInfo.fetchRefs], 1, { env: referenceEnv });
+            }
+            catch (error) {
+                core.debug(`Local fetch from mirror failed, falling back to origin: ${error instanceof Error ? error.message : error}`);
+                await execWithGitEnv('git', [...fetchArgs, 'origin', ...checkoutInfo.fetchRefs], config.maxAttempts, { env: referenceEnv });
+            }
+        }
+        core.endGroup();
+        // If Git LFS is required, download objects. This should use the mirror cached LFS objects.
+        if (config.downloadGitLFS) {
+            core.startGroup('Fetch LFS resources');
+            await execWithGitEnv('git', [...gitRepoFlags, 'lfs', 'fetch', 'origin', checkoutInfo.pointerRef], config.maxAttempts, {
+                env: referenceEnv
+            });
+            core.endGroup();
+        }
+        // Write the configuration to use the mirror always.
+        if (config.dissociateMainRepo) {
+            core.startGroup(`Dissociate checkout from cache`);
+            // No retries: repack is a local operation
+            await execWithGitEnv('git', [...gitRepoFlags, 'repack', '-a', '-d'], 1, { env: referenceEnv });
+            core.endGroup();
+        }
+        else {
+            const alternatesPath = external_node_path_namespaceObject.join(repoDir, '.git/objects/info/alternates');
+            external_node_fs_namespaceObject.writeFileSync(alternatesPath, external_node_path_namespaceObject.join(mirrorDir, 'objects'));
+        }
+        // Configure sparse checkout if requested.
+        // Implementation matches actions/checkout to ensure identical behavior:
+        // https://github.com/actions/checkout/blob/main/src/git-command-manager.ts#L202-L221
+        if (config.sparseCheckout.length > 0) {
+            core.startGroup('Configure sparse checkout');
+            if (config.sparseCheckoutConeMode) {
+                // Cone mode: `git sparse-checkout set` uses cone mode by default in git 2.37+
+                // and does NOT include root directory files unless "." is specified.
+                await execWithGitEnv('git', [...gitRepoFlags, 'sparse-checkout', 'set', ...config.sparseCheckout], 1);
+            }
+            else {
+                // Non-cone mode: write patterns directly to sparse-checkout file.
+                // This allows gitignore-style patterns and excludes root files when patterns use "/" prefix.
+                await execWithGitEnv('git', [...gitRepoFlags, 'config', 'core.sparseCheckout', 'true'], 1);
+                const sparseCheckoutPathOutput = await getExecOutputWithGitEnv('git', [...gitRepoFlags, 'rev-parse', '--git-path', 'info/sparse-checkout']);
+                const gitPath = sparseCheckoutPathOutput.stdout.trim();
+                const sparseCheckoutPath = external_node_path_namespaceObject.isAbsolute(gitPath) ? gitPath : external_node_path_namespaceObject.join(repoDir, gitPath);
+                external_node_fs_namespaceObject.appendFileSync(sparseCheckoutPath, `\n${config.sparseCheckout.join('\n')}\n`);
+            }
+            core.endGroup();
+        }
+        core.startGroup(`Check out ${checkoutInfo.pointerRef}`);
+        // Checkout the ref
+        const smudgeEnv = { GIT_LFS_SKIP_SMUDGE: config.downloadGitLFS ? '0' : '1' };
+        const startBranchFlags = checkoutInfo.startBranch ? ['-B', checkoutInfo.startBranch] : [];
+        // No retries: checkout is a local operation
+        await execWithGitEnv('git', [...gitRepoFlags, 'checkout', '--progress', '--force', ...startBranchFlags, checkoutInfo.pointerRef], 1, {
+            env: { ...smudgeEnv, ...referenceEnv }
+        });
+        core.endGroup();
+        // Clone submodules in repo
+        if (config.submodules) {
+            core.startGroup('Update submodules');
+            await gitSubmoduleUpdate(config, gitMirrorPath, repoDir);
+            core.endGroup();
+        }
+        core.startGroup('Reset Git authentication');
+        if (config.persistCredentials) {
+            // Persist authentication in local
+            await configGitAuth(config.token, { repoDir });
+            // Set auth for submodules
+            await configGitAuthForSubmodules(config.token, repoDir);
+        }
+        // Cleanup global authentication config
+        await cleanupGitAuth({ global: true });
+        core.endGroup();
+    }
+    catch (error) {
+        // Fail the workflow run if an error occurs
+        if (error instanceof Error)
+            core.setFailed(error.message);
+    }
+}
+function parseInputConfig() {
+    const result = {};
+    const ownerRepo = core.getInput('repository'); // owner/repository
+    core.debug(`Repository ${ownerRepo}`);
+    const splitRepo = ownerRepo.split('/');
+    result.owner = splitRepo[0];
+    result.repo = splitRepo[1];
+    // Workflow repository?
+    result.isWorkflowRepository = ownerRepo.toUpperCase() === `${github_context.repo.owner}/${github_context.repo.repo}`.toUpperCase();
+    result.ref = core.getInput('ref');
+    result.commit = core.getInput('commit'); // hidden input for testing
+    if (!result.ref) {
+        if (result.isWorkflowRepository) {
+            result.ref = github_context.ref;
+            result.commit = github_context.sha;
+            // Some events have an unqualifed ref. For example when a PR is merged (pull_request closed event),
+            // the ref is unqualifed like "main" instead of "refs/heads/main".
+            if (result.commit && result.ref && !result.ref.startsWith('refs/')) {
+                result.ref = `refs/heads/${result.ref}`;
+            }
+        }
+    }
+    else if (result.ref.match(/^[0-9a-fA-F]{40}$/)) {
+        // SHA
+        result.commit = result.ref;
+        result.ref = '';
+    }
+    core.debug(`Ref ${result.ref}`);
+    core.debug(`Commit ${result.commit}`);
+    result.token = core.getInput('token');
+    result.fetchDepth = Number(core.getInput('fetch-depth'));
+    core.debug(`Depth ${result.fetchDepth}`);
+    result.filter = core.getInput('filter');
+    core.debug(`Filter ${result.filter}`);
+    const sparseCheckoutInput = core.getInput('sparse-checkout');
+    result.sparseCheckout = sparseCheckoutInput
+        ? sparseCheckoutInput
+            .split('\n')
+            .map(s => s.trim())
+            .filter(s => s.length > 0)
+        : [];
+    core.debug(`sparseCheckout = ${JSON.stringify(result.sparseCheckout)}`);
+    result.sparseCheckoutConeMode = core.getInput('sparse-checkout-cone-mode').toUpperCase() !== 'FALSE';
+    core.debug(`sparseCheckoutConeMode = ${result.sparseCheckoutConeMode}`);
+    result.targetPath = core.getInput('path');
+    core.debug(`Path ${result.targetPath}`);
+    // Submodules
+    result.submodules = false;
+    result.nestedSubmodules = false;
+    const submodulesString = (core.getInput('submodules') || '').toUpperCase();
+    if (submodulesString === 'RECURSIVE') {
+        result.submodules = true;
+        result.nestedSubmodules = true;
+    }
+    else if (submodulesString === 'TRUE') {
+        result.submodules = true;
+    }
+    core.debug(`submodules = ${result.submodules}`);
+    core.debug(`recursive submodules = ${result.nestedSubmodules}`);
+    // Dissociate
+    result.dissociateMainRepo = false;
+    result.dissociateSubmodules = false;
+    const dissociateString = (core.getInput('dissociate') || '').toUpperCase();
+    if (dissociateString === 'RECURSIVE') {
+        result.dissociateMainRepo = true;
+        result.dissociateSubmodules = true;
+    }
+    else if (dissociateString === 'TRUE') {
+        result.dissociateMainRepo = true;
+    }
+    core.debug(`dissociateMainRepo = ${result.dissociateMainRepo}`);
+    core.debug(`dissociateSubmodules = ${result.dissociateSubmodules}`);
+    const persistCredentialsString = (core.getInput('persist-credentials') || '').toUpperCase();
+    if (persistCredentialsString === 'TRUE') {
+        result.persistCredentials = true;
+    }
+    else {
+        result.persistCredentials = false;
+    }
+    core.debug(`persistCredentials = ${result.persistCredentials}`);
+    // Download and cache Git LFS objects
+    const downloadGitLFS = (core.getInput('lfs') || '').toUpperCase();
+    if (downloadGitLFS === 'TRUE') {
+        result.downloadGitLFS = true;
+    }
+    else {
+        result.downloadGitLFS = false;
+    }
+    core.debug(`downloadGitLFS = ${result.downloadGitLFS}`);
+    // LFS prefetch strategy for the mirror cache.
+    const lfsModeInput = core.getInput('lfs-mode');
+    const parsedLFSMode = parseLFSMode(lfsModeInput);
+    if (parsedLFSMode) {
+        result.lfsMode = parsedLFSMode;
+    }
+    else {
+        core.warning(`Unknown lfs-mode '${lfsModeInput}', falling back to 'default'. Valid values: ${lfsModes.join(', ')}`);
+        result.lfsMode = 'default';
+    }
+    core.debug(`lfsMode = ${result.lfsMode}`);
+    result.maxAttempts = Math.max(1, Number(core.getInput('max-attempts')) || 3);
+    core.debug(`maxAttempts = ${result.maxAttempts}`);
+    result.trace = core.getInput('trace').toUpperCase() === 'TRUE';
+    core.debug(`trace = ${result.trace}`);
+    // Default true: abort stalled HTTP transfers via libcurl low-speed limit so
+    // the existing retry path can take over instead of hanging indefinitely.
+    result.cancelStallingGitOperations = core.getInput('cancel-stalling-git-operations').toUpperCase() !== 'FALSE';
+    core.debug(`cancelStallingGitOperations = ${result.cancelStallingGitOperations}`);
+    const mirrorRefspecInput = core.getInput('mirror-refspec');
+    result.mirrorRefspec = mirrorRefspecInput
+        ? mirrorRefspecInput
+            .split('\n')
+            .map(s => s.trim())
+            .filter(s => s.length > 0)
+        : [];
+    core.debug(`mirrorRefspec = ${JSON.stringify(result.mirrorRefspec)}`);
+    result.skipTags = core.getInput('skip-tags').toUpperCase() === 'TRUE';
+    core.debug(`skipTags = ${result.skipTags}`);
+    return result;
+}
+/** Map a mirror-side refspec (+src:dst) to a workspace fetch into refs/remotes/... */
+function mirrorRefspecToWorkspaceFetchRef(refspec) {
+    const forced = refspec.startsWith('+');
+    const body = forced ? refspec.slice(1) : refspec;
+    const colon = body.indexOf(':');
+    if (colon === -1) {
+        return refspec;
+    }
+    const src = body.slice(0, colon);
+    let dst;
+    if (src.startsWith('refs/heads/')) {
+        dst = `refs/remotes/origin/${src.slice('refs/heads/'.length)}`;
+    }
+    else if (src.startsWith('refs/pull/')) {
+        dst = `refs/remotes/pull/${src.slice('refs/pull/'.length)}`;
+    }
+    else if (src.startsWith('refs/tags/')) {
+        dst = src;
+    }
+    else {
+        dst = body.slice(colon + 1);
+    }
+    return `${forced ? '+' : ''}${src}:${dst}`;
+}
+async function getCheckoutInfo(ref, commit, depth, mirrorDir, mirrorRefspec = []) {
+    // Nothing specified => find the default branch and use it as `ref`.
+    if (!ref && !commit) {
+        core.debug('No ref or commit => determine default branch');
+        // Luckily we have a faithful mirror of the remote locally, just resolve its HEAD.
+        const output = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'symbolic-ref', '--quiet', 'HEAD']);
+        ref = output.stdout.trim();
+        core.debug(`Detected default branch ${ref}`);
+    }
+    // Unqualified ref => resolve using normal Git rules.
+    if (ref && !ref.toUpperCase().startsWith('REFS/')) {
+        core.debug('Unqualified ref => resolve');
+        const output = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--verify', '--symbolic-full-name', ref]);
+        ref = output.stdout.trim();
+        core.debug(`Detected fully-qualified ref ${ref}`);
+    }
+    const result = {};
+    // Whether to fetch by the exact commit (default) or by the live ref tip.
+    // Pull ref tips (e.g. refs/pull/41900/merge) are recomputed by GitHub
+    // whenever the base branch moves, so the event's SHA can go stale/
+    // unreachable by the time this job's mirror sync runs. Resolve those via
+    // the ref we just synced into the mirror instead of the possibly-diverged
+    // event SHA. Branches and tags keep pinning to the exact commit, since
+    // that's the specific point in history the workflow run is expected to see.
+    let preferRefOverCommit = false;
+    // refs/heads/
+    const upperRef = ref.toUpperCase();
+    if (upperRef.startsWith('REFS/HEADS/')) {
+        core.debug('Processing branch ref');
+        const branch = ref.substring('refs/heads/'.length);
+        result.originalRef = ref;
+        result.pointerRef = `refs/remotes/origin/${branch}`;
+        result.startBranch = branch;
+    }
+    // refs/pull/
+    else if (upperRef.startsWith('REFS/PULL/')) {
+        core.debug('Processing pull ref');
+        const branch = ref.substring('refs/pull/'.length);
+        result.originalRef = ref;
+        result.pointerRef = `refs/remotes/pull/${branch}`;
+        preferRefOverCommit = true;
+    }
+    // all other, mostly tags - mirror
+    else if (ref) {
+        core.debug('Processing generic ref');
+        result.originalRef = ref;
+        result.pointerRef = ref;
+    }
+    // no ref, only commit
+    else {
+        core.debug('Processing commit without ref');
+        result.originalRef = commit;
+        result.pointerRef = commit;
+    }
+    const fetchSource = preferRefOverCommit ? ref || commit : commit || ref;
+    if (depth > 0) {
+        // Only fetch the requested ref
+        if (ref) {
+            result.fetchRefs = [`+${fetchSource}:${result.pointerRef}`];
+        }
+        else {
+            result.fetchRefs = [commit];
+        }
+    }
+    else if (mirrorRefspec.length > 0) {
+        // Narrowed mirror sync: only materialize those refs in the workspace.
+        // Without this, fetch-depth: 0 hardcodes +refs/heads/* and pulls every
+        // tip already present in the warm mirror volume.
+        result.fetchRefs = mirrorRefspec.map(mirrorRefspecToWorkspaceFetchRef);
+        if (ref && !upperRef.startsWith('REFS/HEADS/') && !upperRef.startsWith('REFS/TAGS/')) {
+            const extra = `+${fetchSource}:${result.pointerRef}`;
+            if (!result.fetchRefs.includes(extra)) {
+                result.fetchRefs.push(extra);
+            }
+        }
+        else if (!ref && commit) {
+            result.fetchRefs.push(commit);
+        }
+    }
+    else {
+        result.fetchRefs = ['+refs/heads/*:refs/remotes/origin/*', '+refs/tags/*:refs/tags/*'];
+        if (ref && !upperRef.startsWith('REFS/HEADS/') && !upperRef.startsWith('REFS/TAGS/')) {
+            result.fetchRefs.push(`+${fetchSource}:${result.pointerRef}`);
+        }
+        else if (!ref && commit) {
+            // Explicitly fetch the commit when only a SHA was provided
+            // a commit might not be reachable if:
+            // - The branch was force-pushed (old commits become orphaned)
+            // - The branch was deleted
+            // - It's from a closed PR that was never merged
+            result.fetchRefs.push(commit);
+        }
+    }
+    core.debug(`originalRef = ${result.originalRef}`);
+    core.debug(`pointerRef = ${result.pointerRef}`);
+    core.debug(`startBranch = ${result.startBranch}`);
+    core.debug(`fetchRefs = ${result.fetchRefs}`);
+    return result;
+}
+async function configGitAuthForSubmodules(token, repoDir) {
+    // Set authentication
+    const basicCredential = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
+    core.setSecret(basicCredential);
+    await execWithGitEnv('git', [
+        'submodule',
+        'foreach',
+        '--recursive',
+        'sh',
+        '-c',
+        `git config --local --add 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ${basicCredential}'`
+    ], 1, { cwd: repoDir ? repoDir : undefined });
+    await execWithGitEnv('git', ['submodule', 'foreach', '--recursive', 'sh', '-c', `git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'`], 1, { cwd: repoDir ? repoDir : undefined });
+}
+async function configGitAuth(token, opts) {
+    // Set authentication
+    const basicCredential = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
+    core.setSecret(basicCredential);
+    let configSelector = 'global' in opts && opts.global ? '--global' : '--local';
+    const cwd = 'repoDir' in opts ? opts.repoDir : undefined;
+    // (NSL-2981) Remove previous extra auth header if any
+    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'http.https://github.com/.extraheader'], 1, { ignoreReturnCode: true, cwd });
+    await execWithGitEnv('git', ['config', configSelector, '--add', 'http.https://github.com/.extraheader', `AUTHORIZATION: basic ${basicCredential}`], 1, {
+        cwd
+    });
+    await execWithGitEnv('git', ['config', configSelector, '--add', 'url.https://github.com/.insteadOf', 'git@github.com:'], 1, { cwd });
+}
+async function cleanupGitAuth(opts) {
+    let configSelector = 'global' in opts && opts.global ? '--global' : '--local';
+    const cwd = 'repoDir' in opts ? opts.repoDir : undefined;
+    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'http.https://github.com/.extraheader'], 1, { ignoreReturnCode: true, cwd });
+    await execWithGitEnv('git', ['config', configSelector, '--unset-all', 'url.https://github.com/.insteadOf'], 1, { ignoreReturnCode: true, cwd });
+}
+// The default runner user uid. This user retains the original cache path (without uid prefix)
+// to avoid cache resets for existing users.
+const defaultRunnerUid = 1001;
+function hasMirrorLocks(mirrorDir) {
+    return ['packed-refs.lock', 'HEAD.lock', 'config.lock', 'shallow.lock', 'FETCH_HEAD.lock', 'index.lock'].some(lock => external_node_fs_namespaceObject.existsSync(external_node_path_namespaceObject.join(mirrorDir, lock)));
+}
+function mirrorSubdir(config) {
+    const repo = `${config.owner}-${config.repo}`;
+    const uid = process.getuid?.();
+    if (uid === undefined || uid === defaultRunnerUid) {
+        // For default runner user (or unknown), skip the uid-x segment
+        // Backwards compatible with caches before this change for the runner user
+        return `${repo}`;
+    }
+    return `uid-${uid}/${repo}`;
+}
+async function ensureMirrorRootWritable(mirrorRoot) {
+    try {
+        external_node_fs_namespaceObject.accessSync(mirrorRoot, external_node_fs_namespaceObject.constants.W_OK);
+        core.debug('Mirror root permissions OK');
+    }
+    catch {
+        core.info(`Adjusting permissions of mirror root ${mirrorRoot}`);
+        await exec.exec('sudo', ['chmod', '777', mirrorRoot]);
+    }
+}
+function getGitExecOptions(options) {
+    const gitEnv = {
+        GIT_TERMINAL_PROMPT: '0',
+        GCM_INTERACTIVE: 'Never'
+    };
+    const traceEnabled = core.isDebug() || core.getInput('trace').toUpperCase() === 'TRUE' || process.env.NSC_CHECKOUT_ACTION_GIT_TRACE === '1';
+    if (traceEnabled) {
+        gitEnv.GIT_TRACE = '1';
+        gitEnv.GIT_TRACE_PACK_ACCESS = '1';
+    }
+    // Abort HTTP transfers stalled below 1 KB/s for 3 minutes so the existing retry path
+    // (max-attempts) takes over instead of the operation hanging forever. The env
+    // vars are inherited by every git child process, including those spawned by
+    // `git submodule update` and by `nsc git-checkout`. Defer to user-provided
+    // values in process.env so workflow-level overrides win.
+    const cancelStallingEnabled = core.getInput('cancel-stalling-git-operations').toUpperCase() !== 'FALSE';
+    if (cancelStallingEnabled) {
+        if (!process.env.GIT_HTTP_LOW_SPEED_LIMIT) {
+            gitEnv.GIT_HTTP_LOW_SPEED_LIMIT = process.env.NSC_CHECKOUT_ACTION_GIT_HTTP_LOW_SPEED_LIMIT || '1000';
+        }
+        if (!process.env.GIT_HTTP_LOW_SPEED_TIME) {
+            gitEnv.GIT_HTTP_LOW_SPEED_TIME = process.env.NSC_CHECKOUT_ACTION_GIT_HTTP_LOW_SPEED_TIME || '180';
+        }
+    }
+    return {
+        ...options,
+        env: {
+            ...process.env,
+            ...gitEnv,
+            ...options?.env
+        }
+    };
+}
+// Similar to exec.exec, but options.env is interpreted as variables to add (as opposed to replacing the env).
+async function execWithGitEnv(commandLine, args, maxAttempts, options) {
+    const execOptions = getGitExecOptions(options);
+    let lastError;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+            return await exec.exec(commandLine, args, execOptions);
+        }
+        catch (error) {
+            lastError = error instanceof Error ? error : new Error(String(error));
+            if (attempt < maxAttempts) {
+                const delay = attempt * 1000;
+                core.warning(`Command failed (attempt ${attempt}/${maxAttempts}), retrying in ${delay}ms: ${lastError.message}`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+    }
+    throw lastError;
+}
+async function getExecOutputWithGitEnv(commandLine, args, options) {
+    return exec.getExecOutput(commandLine, args, getGitExecOptions(options));
+}
+async function gitSubmoduleUpdate(config, mirrorDir, repoDir) {
+    const recursiveFlag = config.nestedSubmodules ? ['--recurse'] : [];
+    const fetchDepthFlag = config.fetchDepth <= 0 ? [] : ['--depth', config.fetchDepth.toString()];
+    const filterFlags = config.filter === '' ? [] : ['--filter', config.filter];
+    const dissociateFlag = config.dissociateSubmodules ? ['--dissociate'] : [];
+    const debugFlag = core.isDebug() ? ['--debug_to_console'] : [];
+    await execWithGitEnv('nsc', [
+        'git-checkout',
+        'update-submodules',
+        '--mirror_base_path',
+        mirrorDir,
+        '--repository_path',
+        repoDir,
+        ...recursiveFlag,
+        ...fetchDepthFlag,
+        ...filterFlags,
+        ...dissociateFlag,
+        ...debugFlag
+    ], config.maxAttempts);
+}
+
+;// CONCATENATED MODULE: ./src/index.ts
 /**
  * The entrypoint for the action.
  */
-const main_1 = __nccwpck_require__(399);
-void (0, main_1.main)();
+
+void main();
 
 })();
 
-module.exports = __webpack_exports__;
-/******/ })()
-;
