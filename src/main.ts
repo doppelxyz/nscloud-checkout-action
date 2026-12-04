@@ -3,7 +3,7 @@ import * as github from '@actions/github'
 import * as exec from '@actions/exec'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
-import { LFSMode, buildMirrorLFSArgs, lfsModes, parseLFSMode, usesMirrorLFSCache } from './lfs'
+import { LFSMode, buildMirrorLFSArgs, lfsModes, parseLFSMode, usesMirrorLFSCache } from './lfs.js'
 
 const version = 'v2'
 
@@ -69,6 +69,16 @@ See also https://namespace.so/docs/solutions/github-actions/caching#git-checkout
     core.debug(`Remote URL: ${remoteURL}`)
     const mirrorDir = path.join(mirrorRoot, mirrorSubdir(config))
     core.debug(`Mirror dir: ${mirrorDir}`)
+    if (fs.existsSync(mirrorDir)) {
+      const result = await getExecOutputWithGitEnv('git', ['--git-dir', mirrorDir, 'rev-parse', '--is-bare-repository'], {
+        ignoreReturnCode: true,
+        silent: true
+      })
+      if (result.exitCode !== 0 || result.stdout.trim() !== 'true' || hasMirrorLocks(mirrorDir)) {
+        core.warning(`Removing invalid or locked Git mirror ${mirrorDir}`)
+        fs.rmSync(mirrorDir, { recursive: true, force: true })
+      }
+    }
     if (!fs.existsSync(mirrorDir)) {
       fs.mkdirSync(mirrorDir, { recursive: true })
       if (config.mirrorRefspec.length > 0) {
@@ -633,6 +643,12 @@ async function cleanupGitAuth(opts: { global: true } | { repoDir: string }) {
 // to avoid cache resets for existing users.
 const defaultRunnerUid = 1001
 
+function hasMirrorLocks(mirrorDir: string): boolean {
+  return ['packed-refs.lock', 'HEAD.lock', 'config.lock', 'shallow.lock', 'FETCH_HEAD.lock', 'index.lock'].some(lock =>
+    fs.existsSync(path.join(mirrorDir, lock))
+  )
+}
+
 function mirrorSubdir(config: IInputConfig): string {
   const repo = `${config.owner}-${config.repo}`
   const uid = process.getuid?.()
@@ -662,13 +678,13 @@ function getGitExecOptions(options?: exec.ExecOptions): exec.ExecOptions {
     GCM_INTERACTIVE: 'Never'
   }
 
-  const traceEnabled = core.isDebug() || core.getInput('trace').toUpperCase() === 'TRUE'
+  const traceEnabled = core.isDebug() || core.getInput('trace').toUpperCase() === 'TRUE' || process.env.NSC_CHECKOUT_ACTION_GIT_TRACE === '1'
   if (traceEnabled) {
     gitEnv.GIT_TRACE = '1'
     gitEnv.GIT_TRACE_PACK_ACCESS = '1'
   }
 
-  // Abort HTTP transfers stalled below 1 KB/s for 60s so the existing retry path
+  // Abort HTTP transfers stalled below 1 KB/s for 3 minutes so the existing retry path
   // (max-attempts) takes over instead of the operation hanging forever. The env
   // vars are inherited by every git child process, including those spawned by
   // `git submodule update` and by `nsc git-checkout`. Defer to user-provided
@@ -676,10 +692,10 @@ function getGitExecOptions(options?: exec.ExecOptions): exec.ExecOptions {
   const cancelStallingEnabled = core.getInput('cancel-stalling-git-operations').toUpperCase() !== 'FALSE'
   if (cancelStallingEnabled) {
     if (!process.env.GIT_HTTP_LOW_SPEED_LIMIT) {
-      gitEnv.GIT_HTTP_LOW_SPEED_LIMIT = '1000'
+      gitEnv.GIT_HTTP_LOW_SPEED_LIMIT = process.env.NSC_CHECKOUT_ACTION_GIT_HTTP_LOW_SPEED_LIMIT || '1000'
     }
     if (!process.env.GIT_HTTP_LOW_SPEED_TIME) {
-      gitEnv.GIT_HTTP_LOW_SPEED_TIME = '60'
+      gitEnv.GIT_HTTP_LOW_SPEED_TIME = process.env.NSC_CHECKOUT_ACTION_GIT_HTTP_LOW_SPEED_TIME || '180'
     }
   }
 
